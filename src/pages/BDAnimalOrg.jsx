@@ -342,7 +342,7 @@ const BDAnimalOrg = () => {
     },
     {
       id: 30,
-      name: "Bangladesh Agricultural University Vet Clinic",
+      name: "BAU Vet Clinic",
       division: "Mymensingh",
       location: "BAU Campus, Mymensingh",
       phone: "+880 1890-345678",
@@ -387,12 +387,12 @@ const BDAnimalOrg = () => {
   });
 
   return (
-    <section className="px-5 py-20 bg-base-200 relative overflow-hidden">
+    <section className="py-20 bg-base-200 relative overflow-hidden">
       {/* Soft floating glow */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style={{ animationDelay: '2s' }}></div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="page-container relative z-10">
         
         {/* Header */}
         <div className="text-center mb-12">
@@ -467,7 +467,7 @@ const BDAnimalOrg = () => {
 
                   {/* Name and Badge */}
                   <div className="mb-4">
-                    <h3 className="text-lg font-bold text-base-content mb-2">
+                    <h3 className="text-sm  font-bold text-base-content mb-2">
                       {org.name}
                     </h3>
                     <span className="inline-flex items-center gap-1 bg-linear-to-r from-blue-600 to-cyan-600 text-white px-2.5 py-1 rounded-full text-xs font-semibold">
@@ -482,7 +482,7 @@ const BDAnimalOrg = () => {
                   </p>
 
                   {/* Description */}
-                  <p className="text-base-content/70 text-sm mb-4 leading-relaxed line-clamp-3">
+                  <p className="text-base-content/70 text-xs mb-4 leading-relaxed line-clamp-3">
                     {org.description}
                   </p>
 

@@ -28,11 +28,11 @@ const About = () => {
     return (
         <div className="min-h-screen bg-base-200">
             {/* Hero Section */}
-            <section className="px-5 py-20 bg-base-200 relative overflow-hidden">
+            <section className="py-20 bg-base-200 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
                 <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style={{ animationDelay: '2s' }}></div>
 
-                <div className="max-w-7xl mx-auto relative z-10">
+                <div className="page-container relative z-10">
                     <div className="text-center mb-16">
                         <div className="inline-flex items-center gap-2 bg-linear-to-r from-blue-600 to-cyan-600 text-white px-4 py-2 rounded-full text-sm font-semibold mb-4">
                             <Sparkles className="w-4 h-4" />
@@ -52,8 +52,8 @@ const About = () => {
             </section>
 
             {/* Core Values Section */}
-            <section className="px-5 py-20 bg-base-100">
-                <div className="max-w-7xl mx-auto">
+            <section className="py-20 bg-base-100">
+                <div className="page-container">
                     <div className="text-center mb-16">
                         <div className="inline-flex items-center gap-2 bg-linear-to-r from-blue-600 to-cyan-600 text-white px-4 py-2 rounded-full text-sm font-semibold mb-4">
                             <Heart className="w-4 h-4" />

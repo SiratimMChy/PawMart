@@ -15,7 +15,7 @@ const LatestListings = () => {
     }, []);
 
     return (
-        <section className="mt-4 pb-25 px-5 lg:px-25">
+        <section className="page-container mt-4 pb-25">
             <h1 className="text-3xl font-bold mb-6 text-center">Latest Listings</h1>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center mt-4 mb-8">
                 {listings.map(listing => (

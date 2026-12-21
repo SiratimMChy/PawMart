@@ -5,9 +5,11 @@ import Footer from '../component/Footer';
 
 const Rootlayout = () => {
     return (
-        <div>
+        <div className="min-h-screen flex flex-col overflow-x-clip">
             <Navbar/>
-            <Outlet/>
+            <main className="flex-1">
+                <Outlet/>
+            </main>
             <Footer/>
         </div>
     );

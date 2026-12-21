@@ -1,16 +1,31 @@
 import { signInWithEmailAndPassword } from 'firebase/auth';
-import React from 'react';
-import { Link, useNavigate } from 'react-router';
+import React, { useContext, useState } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router';
 import auth from '../firebase/firebase.config';
-import { useContext } from 'react';
 import { AuthContext } from '../Provider/AuthProvider';
 import { FcGoogle } from "react-icons/fc";
-import { useLocation } from 'react-router';
 import { toast } from 'react-toastify';
-import { Mail, Lock } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
+
+const getAuthErrorMessage = (code) => {
+    switch (code) {
+        case 'auth/invalid-credential':
+        case 'auth/wrong-password':
+        case 'auth/user-not-found':
+            return 'Invalid email or password. Please try again.';
+        case 'auth/too-many-requests':
+            return 'Too many failed attempts. Please try again later.';
+        case 'auth/user-disabled':
+            return 'This account has been disabled.';
+        default:
+            return 'Login failed. Please check your credentials and try again.';
+    }
+};
 
 const Login = () => {
     const { setUser, handleSignupWithGoogle } = useContext(AuthContext);
+    const [showPassword, setShowPassword] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
     const location = useLocation();
     const navigate = useNavigate();
     const path = location.state ? location.state : '/';
@@ -19,17 +34,21 @@ const Login = () => {
         e.preventDefault();
         const email = e.target.email.value;
         const password = e.target.password.value;
+        setIsLoading(true);
 
         signInWithEmailAndPassword(auth, email, password)
             .then((userCredential) => {
                 const user = userCredential.user;
-                setUser(user)
+                setUser(user);
                 toast.success('Login successful!');
                 navigate(path);
             })
             .catch((error) => {
                 console.log(error);
-                toast.error(error.message);
+                toast.error(getAuthErrorMessage(error.code));
+            })
+            .finally(() => {
+                setIsLoading(false);
             });
     }
 
@@ -57,10 +76,10 @@ const Login = () => {
     }
 
     return (
-        <div className='flex items-center justify-center min-h-screen px-4 py-8 bg-linear-to-br from-blue-50 via-cyan-50 to-purple-50'>
+        <div className='flex items-center justify-center min-h-[calc(100vh-5rem)] px-4 py-10 bg-base-200'>
             <title>Login</title>
             
-            <div className="w-full max-w-md -mt-20">
+            <div className="w-full max-w-md">
                 {/* Card Container */}
                 <div className="bg-base-100 rounded-2xl shadow-2xl border border-base-content/10 overflow-hidden">
                     {/* Header with Gradient */}
@@ -96,13 +115,23 @@ const Login = () => {
                                     Password
                                 </span>
                             </label>
-                            <input 
-                                name='password' 
-                                type="password" 
-                                className="input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all" 
-                                placeholder="Enter your password" 
-                                required 
-                            />
+                            <div className="relative">
+                                <input 
+                                    name='password' 
+                                    type={showPassword ? "text" : "password"} 
+                                    className="input input-bordered w-full pr-10 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all" 
+                                    placeholder="Enter your password" 
+                                    required 
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(prev => !prev)}
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-base-content/60 hover:text-base-content transition-colors"
+                                >
+                                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                </button>
+                            </div>
                         </div>
 
                         {/* Forgot Password */}
@@ -110,7 +139,7 @@ const Login = () => {
                             <button 
                                 type="button" 
                                 onClick={hanldeforget} 
-                                className="text-sm text-blue-600 hover:text-blue-700 font-medium hover:underline transition-all"
+                                className="text-sm text-primary hover:underline font-medium transition-all"
                             >
                                 Forgot password?
                             </button>
@@ -119,9 +148,15 @@ const Login = () => {
                         {/* Login Button */}
                         <button 
                             type="submit" 
-                            className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold w-full border-none shadow-md hover:shadow-lg transition-all duration-300"
+                            disabled={isLoading}
+                            className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold w-full border-none shadow-md hover:shadow-lg transition-all duration-300 disabled:opacity-70"
                         >
-                            Login
+                            {isLoading ? (
+                                <>
+                                    <span className="loading loading-spinner loading-sm"></span>
+                                    Logging in...
+                                </>
+                            ) : 'Login'}
                         </button>
 
                         {/* Divider */}

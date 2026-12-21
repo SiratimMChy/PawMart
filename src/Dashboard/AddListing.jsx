@@ -2,10 +2,12 @@ import React, { useContext, useState } from 'react';
 import { AuthContext } from '../Provider/AuthProvider';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import PhotoUploadInput from '../component/PhotoUploadInput';
 
 const AddListing = () => {
     const { user } = useContext(AuthContext);
     const [price, setPrice] = useState(0);
+    const [imageUrl, setImageUrl] = useState('');
 
     const categoryChange = (e) => {
         const category = e.target.value;
@@ -23,7 +25,7 @@ const AddListing = () => {
             price: price === "" ? 0 : parseInt(price),
             location: form.location.value,
             description: form.description.value,
-            imageUrl: form.imageUrl.value,
+            imageUrl,
             date: form.date.value,
             email: form.email.value,
         };
@@ -36,6 +38,7 @@ const AddListing = () => {
                         icon: "success"
                     });
                     form.reset();
+                    setImageUrl('');
                 }
             })
             .catch(err => {
@@ -117,17 +120,13 @@ const AddListing = () => {
                     />
                 </div>
 
-                {/* Image URL */}
-                <div>
-                    <label className="label">Image URL</label>
-                    <input
-                        type="url"
-                        name="imageUrl"
-                        className="input input-bordered w-full"
-                        placeholder="https://example.com/image.jpg"
-                        required
-                    />
-                </div>
+                {/* Attach Image */}
+                <PhotoUploadInput
+                    label="Attach Photo"
+                    value={imageUrl}
+                    onChange={setImageUrl}
+                    required
+                />
 
                 {/* Date */}
                 <div>

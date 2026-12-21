@@ -1,30 +1,49 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { AuthContext } from '../Provider/AuthProvider';
-import { useState } from 'react';
 import { updateProfile } from 'firebase/auth';
 import auth from '../firebase/firebase.config';
+import { toast } from 'react-toastify';
+import PhotoUploadInput from '../component/PhotoUploadInput';
 
 
 const Profile = () => {
     const { setUser, user } = useContext(AuthContext);
     const [isOpen, setIsOpen] = useState(false);
+    const [photoUrl, setPhotoUrl] = useState(user?.photoURL || '');
 
     const handleOpenform = () => {
+        setPhotoUrl(user?.photoURL || '');
         setIsOpen(!isOpen);
     };
 
     const handleUpdate = (e) => {
         e.preventDefault();
         const name = e.target.name.value;
-        const photoUrl = e.target.photoUrl.value;
-        updateProfile(auth.currentUser, {
-            displayName: name, photoURL: photoUrl
-        }).then(() => {
-            setUser({ ...user, displayName: name, photoURL: photoUrl })
-        }).catch((error) => {
-            console.log(error);
+        const nextPhoto = photoUrl || '';
+        const avatarKey = user?.uid ? `pawmart_avatar_${user.uid}` : null;
 
-        });
+        const profilePayload =
+            nextPhoto && nextPhoto.length <= 1800
+                ? { displayName: name, photoURL: nextPhoto }
+                : { displayName: name };
+
+        updateProfile(auth.currentUser, profilePayload)
+            .then(() => {
+                if (avatarKey) {
+                    if (nextPhoto && nextPhoto.length > 1800) {
+                        localStorage.setItem(avatarKey, nextPhoto);
+                    } else {
+                        localStorage.removeItem(avatarKey);
+                    }
+                }
+                setUser({ ...user, displayName: name, photoURL: nextPhoto });
+                toast.success('Profile updated!');
+                setIsOpen(false);
+            })
+            .catch((error) => {
+                console.log(error);
+                toast.error('Failed to update profile.');
+            });
     }
 
 
@@ -35,12 +54,18 @@ const Profile = () => {
                 <div className="flex flex-col items-center mb-6">
                     <div className="avatar">
                         <div className="w-28 rounded-full">
-                            <img src={user?.photoURL} alt="User" />
+                            {user?.photoURL ? (
+                                <img src={user.photoURL} alt="User" />
+                            ) : (
+                                <div className="w-full h-full bg-linear-to-r from-blue-600 to-cyan-600 text-white flex items-center justify-center font-bold text-3xl">
+                                    {(user?.displayName || user?.email || 'U').charAt(0).toUpperCase()}
+                                </div>
+                            )}
                         </div>
                     </div>
 
                     <p className="text-xl font-semibold mt-3">{user?.displayName}</p>
-                    <p className="text-gray-500">{user?.email}</p>
+                    <p className="text-base-content/70">{user?.email}</p>
                 </div>
 
                 <button onClick={handleOpenform} className="btn bg-linear-to-r from-blue-600 to-cyan-600 text-white font-semibold w-50 mt-6 mx-auto">
@@ -53,28 +78,26 @@ const Profile = () => {
                     isOpen && (
                         <form onSubmit={handleUpdate} className="flex flex-col gap-4 mt-6">
 
-                            <label className="label  text-sm font-semibold">Name</label>
-                            <input
-                                defaultValue={user?.displayName}
-                                name="name"
-                                type="text"
-                                className="input input-bordered w-full"
-                                placeholder="Enter Your Name"
+                            <div>
+                                <label className="label text-sm font-semibold">Name</label>
+                                <input
+                                    defaultValue={user?.displayName}
+                                    name="name"
+                                    type="text"
+                                    className="input input-bordered w-full"
+                                    placeholder="Enter Your Name"
+                                />
+                            </div>
 
-                            />
-
-                            <label className="label text-sm font-semibold mt-4">Photo URL</label>
-                            <input
-                                defaultValue={user?.photoURL}
-                                name="photoUrl"
-                                type="text"
-                                referrerPolicy="no-referrer"
-                                className="input input-bordered w-full"
-                                placeholder="Update Your Photo URL"
+                            <PhotoUploadInput
+                                label="Attach Photo"
+                                value={photoUrl}
+                                onChange={setPhotoUrl}
+                                maxDimension={256}
                             />
 
                             <button
-                                className="btn  btn-sm sm:btn-md bg-linear-to-r from-blue-600 to-cyan-600 text-white font-semibold w-50 mt-6 mx-auto"
+                                className="btn btn-sm sm:btn-md bg-linear-to-r from-blue-600 to-cyan-600 text-white font-semibold w-50 mt-4 mx-auto"
                                 type="submit"
                             >
                                 Update

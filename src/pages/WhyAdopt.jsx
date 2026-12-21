@@ -30,13 +30,13 @@ const WhyAdopt = () => {
     ];
 
     return (
-        <section className="px-5 py-20 bg-base-200 relative overflow-hidden">
+        <section className="py-20 bg-base-200 relative overflow-hidden">
 
             {/* Soft floating glow */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style={{ animationDelay: '2s' }}></div>
 
-            <div className="max-w-7xl mx-auto relative z-10">
+            <div className="page-container relative z-10">
 
                 {/* Header */}
                 <div className="text-center mb-16">

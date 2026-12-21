@@ -23,13 +23,26 @@ const AuthProvider = ({ children }) => {
 
     useEffect(() => {
         const unSubscribed = onAuthStateChanged(auth, (currentUser) => {
-            setUser(currentUser);
-            setLoading(false)
-
-        })
+            if (currentUser) {
+                const savedAvatar = localStorage.getItem(`pawmart_avatar_${currentUser.uid}`);
+                if (savedAvatar) {
+                    setUser({
+                        uid: currentUser.uid,
+                        email: currentUser.email,
+                        displayName: currentUser.displayName,
+                        photoURL: savedAvatar,
+                    });
+                } else {
+                    setUser(currentUser);
+                }
+            } else {
+                setUser(null);
+            }
+            setLoading(false);
+        });
         return () => {
-            unSubscribed()
-        }
+            unSubscribed();
+        };
     }, [])
 
     const authData = {

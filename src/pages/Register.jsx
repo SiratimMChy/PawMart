@@ -1,15 +1,18 @@
-import React, { useContext } from 'react';
-import { Link } from 'react-router';
+import React, { useContext, useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 import { updateProfile } from 'firebase/auth';
 import auth from '../firebase/firebase.config';
 import { FcGoogle } from 'react-icons/fc';
 import { toast } from 'react-toastify';
-import { useNavigate } from 'react-router';
-import { User, Mail, Image, Lock } from 'lucide-react';
+import { User, Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import PhotoUploadInput from '../component/PhotoUploadInput';
 
 const Register = () => {
     const { registrationWithEmailAndPassword, setUser, handleSignupWithGoogle } = useContext(AuthContext);
+    const [showPassword, setShowPassword] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [photoUrl, setPhotoUrl] = useState('');
     const navigate = useNavigate();
 
     const handleSubmit = (e) => {
@@ -17,7 +20,6 @@ const Register = () => {
         const email = e.target.email.value;
         const password = e.target.password.value;
         const name = e.target.name.value;
-        const photoUrl = e.target.photoUrl.value;
 
         const uppercase = /[A-Z]/;
         const lowercase = /[a-z]/;
@@ -35,22 +37,30 @@ const Register = () => {
             return;
         }
 
+        setIsLoading(true);
         registrationWithEmailAndPassword(email, password)
             .then((userCredential) => {
-                updateProfile(auth.currentUser, {
-                    displayName: name, photoURL: photoUrl
-                }).then(() => {
-                    setUser(userCredential.user)
+                const avatarKey = userCredential.user?.uid ? `pawmart_avatar_${userCredential.user.uid}` : null;
+                const profilePayload =
+                    photoUrl && photoUrl.length <= 1800
+                        ? { displayName: name, photoURL: photoUrl }
+                        : { displayName: name };
+                return updateProfile(auth.currentUser, profilePayload).then(() => {
+                    if (avatarKey && photoUrl && photoUrl.length > 1800) {
+                        localStorage.setItem(avatarKey, photoUrl);
+                    }
+                    setUser({ ...userCredential.user, displayName: name, photoURL: photoUrl || userCredential.user?.photoURL });
                     toast.success('Registration successful!');
                     navigate('/login');
-                }).catch((error) => {
-                    console.log(error);
                 });
             })
             .catch(error => {
                 toast.error(error.message);
                 console.error(error);
             })
+            .finally(() => {
+                setIsLoading(false);
+            });
     }
 
     const SignUpWithGoogle = () => {
@@ -68,10 +78,10 @@ const Register = () => {
     }
 
     return (
-        <div className='flex items-center justify-center min-h-screen px-4 py-8 bg-linear-to-br from-blue-50 via-cyan-50 to-purple-50'>
+        <div className='flex items-center justify-center min-h-[calc(100vh-5rem)] px-4 py-10 bg-base-200'>
             <title>Registration</title>
             
-            <div className="w-full max-w-md -mt-5">
+            <div className="w-full max-w-md">
                 {/* Card Container */}
                 <div className="bg-base-100 rounded-2xl shadow-2xl border border-base-content/10 overflow-hidden">
                     {/* Header with Gradient */}
@@ -116,22 +126,13 @@ const Register = () => {
                             />
                         </div>
 
-                        {/* Photo URL Field */}
-                        <div className="form-control">
-                            <label className="label">
-                                <span className="label-text font-semibold flex items-center gap-2">
-                                    <Image className="w-4 h-4 text-blue-600" />
-                                    Photo URL
-                                </span>
-                            </label>
-                            <input 
-                                name='photoUrl' 
-                                type="url" 
-                                className="input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all" 
-                                placeholder="Enter photo URL" 
-                                required 
-                            />
-                        </div>
+                        {/* Attach Photo Field */}
+                        <PhotoUploadInput
+                            label="Attach Photo"
+                            value={photoUrl}
+                            onChange={setPhotoUrl}
+                            maxDimension={256}
+                        />
 
                         {/* Password Field */}
                         <div className="form-control">
@@ -141,13 +142,23 @@ const Register = () => {
                                     Password
                                 </span>
                             </label>
-                            <input 
-                                name='password' 
-                                type="password" 
-                                className="input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all" 
-                                placeholder="Create a strong password" 
-                                required 
-                            />
+                            <div className="relative">
+                                <input 
+                                    name='password' 
+                                    type={showPassword ? "text" : "password"} 
+                                    className="input input-bordered w-full pr-10 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all" 
+                                    placeholder="Create a strong password" 
+                                    required 
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(prev => !prev)}
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-base-content/60 hover:text-base-content transition-colors"
+                                >
+                                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                </button>
+                            </div>
                             <label className="label">
                                 <span className="label-text-alt text-xs text-base-content/60">
                                     Must be 6+ characters with uppercase & lowercase
@@ -157,10 +168,16 @@ const Register = () => {
 
                         {/* Register Button */}
                         <button 
-                            className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold w-full border-none shadow-md hover:shadow-lg transition-all duration-300" 
+                            className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold w-full border-none shadow-md hover:shadow-lg transition-all duration-300 disabled:opacity-70" 
                             type="submit"
+                            disabled={isLoading}
                         >
-                            Register
+                            {isLoading ? (
+                                <>
+                                    <span className="loading loading-spinner loading-sm"></span>
+                                    Creating account...
+                                </>
+                            ) : 'Register'}
                         </button>
 
                         {/* Divider */}

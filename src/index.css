@@ -1,6 +1,61 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+[data-theme="light"] {
+    --color-primary: #2563eb;
+    --color-primary-content: #ffffff;
+    --color-secondary: #0891b2;
+    --color-secondary-content: #ffffff;
+}
+
+[data-theme="dark"] {
+    --color-primary: #3b82f6;
+    --color-primary-content: #ffffff;
+    --color-secondary: #06b6d4;
+    --color-secondary-content: #ffffff;
+}
+
+.page-container {
+    @apply w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8;
+}
+
+.hero-swiper {
+    --swiper-navigation-color: rgba(255, 255, 255, 0.8);
+    --swiper-navigation-size: 20px;
+}
+
+.hero-swiper .swiper-pagination {
+    bottom: 18px !important;
+    text-align: left;
+    padding-left: 24px;
+}
+
+@media (min-width: 1024px) {
+    .hero-swiper .swiper-pagination {
+        padding-left: 56px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .hero-swiper .swiper-pagination {
+        padding-left: 64px;
+    }
+}
+
+.hero-swiper .swiper-pagination-bullet {
+    width: 16px;
+    height: 3px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.3);
+    opacity: 1;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+    width: 34px;
+    background: linear-gradient(to right, #60a5fa, #22d3ee);
+}
+
 .text-justify-inter {
     text-align: justify;
     text-justify: inter-word;

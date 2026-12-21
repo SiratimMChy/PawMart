@@ -17,14 +17,18 @@ const ForgetPassword = () => {
             .catch((error) => { toast.error(error.message); });
     }
     return (
-        <div className='flex items-center justify-center pt-25 pb-45'>
-            <form onSubmit={handleSubmit} className="fieldset bg-linear-to-r from-blue-50 to-blue-100 border-base-300 rounded-box w-sm border p-4 px-8">
-                <fieldset className="fieldset">
-                    <label className="label text-black text-sm font-semibold">Email</label>
-                    <input defaultValue={email} name='email' type="email" className="input validator" placeholder="Enter Your Email" required />
-                    <p className="validator-hint hidden">Required</p>
-                    <button className="btn bg-linear-to-r from-blue-600 to-cyan-600 text-white font-semibold mt-4" type="submit">Send</button>
-                </fieldset>
+        <div className='min-h-[70vh] flex items-center justify-center px-4 py-12 bg-base-200'>
+            <title>Reset Password</title>
+            <form onSubmit={handleSubmit} className="w-full max-w-sm bg-base-100 border border-base-content/10 rounded-2xl shadow-xl p-6 sm:p-8 space-y-4">
+                <h2 className="text-2xl font-bold text-base-content text-center">Reset Password</h2>
+                <p className="text-sm text-base-content/70 text-center">Enter your email to receive a password reset link.</p>
+                <div className="form-control">
+                    <label className="label">
+                        <span className="label-text font-semibold">Email Address</span>
+                    </label>
+                    <input defaultValue={email} name='email' type="email" className="input input-bordered w-full" placeholder="Enter Your Email" required />
+                </div>
+                <button className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none font-semibold w-full" type="submit">Send Reset Link</button>
             </form>
         </div>
     );

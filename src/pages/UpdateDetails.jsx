@@ -4,22 +4,24 @@ import { useParams } from 'react-router';
 import axios from 'axios';
 import { useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
+import PhotoUploadInput from '../component/PhotoUploadInput';
 
 const UpdateDetails = () => {
     const { user } = useContext(AuthContext);
     const { id } = useParams();
     const [listingDetails, setListingDetails] = useState();
     const [category, setCategory] = useState(listingDetails?.category);
+    const [imageUrl, setImageUrl] = useState('');
     const navigate = useNavigate();
     useEffect(() => {
         axios.get(`https://pawmart-beige.vercel.app/listings/${id}`)
             .then(res => {
                 setListingDetails(res.data);
                 setCategory(res.data.category);
+                setImageUrl(res.data.imageUrl || '');
             })
             .catch(err => console.log(err));
     }, [id]);
-    console.log(listingDetails);
 
     const handleUpdate = (e) => {
         e.preventDefault();
@@ -29,7 +31,6 @@ const UpdateDetails = () => {
         const priceValue = parseInt(form.price.value);
         const location = form.location.value;
         const description = form.description.value;
-        const imageUrl = form.imageUrl.value;
         const date = form.date.value;
         const email = form.email.value;
 
@@ -132,18 +133,13 @@ const UpdateDetails = () => {
                     ></textarea>
                 </div>
 
-                {/* Image URL */}
-                <div>
-                    <label className="label">Image URL</label>
-                    <input
-                        defaultValue={listingDetails?.imageUrl}
-                        type="url"
-                        name="imageUrl"
-                        className="input input-bordered w-full"
-                        placeholder="https://example.com/image.jpg"
-                        required
-                    />
-                </div>
+                {/* Attach Image */}
+                <PhotoUploadInput
+                    label="Attach Photo"
+                    value={imageUrl}
+                    onChange={setImageUrl}
+                    required
+                />
 
                 {/* Date */}
                 <div>

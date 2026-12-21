@@ -52,12 +52,12 @@ export default function ModernFAQSection() {
   };
 
   return (
-    <section className="px-6 py-16 bg-base-200 transition-colors duration-300 relative overflow-hidden">
+    <section className="py-16 bg-base-200 transition-colors duration-300 relative overflow-hidden">
       {/* Decorative Background Elements */}
       <div className="absolute top-20 right-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl"></div>
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="page-container relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 bg-linear-to-r from-blue-600 to-cyan-600 text-white px-4 py-2 rounded-full text-sm font-semibold mb-4">

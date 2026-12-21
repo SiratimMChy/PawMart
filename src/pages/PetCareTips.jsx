@@ -152,8 +152,8 @@ export default function ProfessionalPetCareTips() {
     });
 
     return (
-        <section className="px-6 py-16 bg-base-200 transition-colors duration-300">
-            <div className="max-w-7xl mx-auto">
+        <section className="py-16 bg-base-200 transition-colors duration-300">
+            <div className="page-container">
                 {/* Header */}
                 <div className="text-center mb-12">
                     <div className="inline-flex items-center gap-2 bg-linear-to-r from-blue-600 to-cyan-600 text-white px-4 py-2 rounded-full text-sm font-semibold mb-4">
