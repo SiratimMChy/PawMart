@@ -154,7 +154,7 @@ const AddListing = () => {
                 {/* Submit Button */}
                 <button
                     type="submit"
-                    className="btn bg-linear-to-r from-blue-600 to-cyan-600 w-full text-white"
+                    className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 w-full text-white border-none shadow-none rounded-xl font-semibold mt-2"
                 >
                     Submit Listing
                 </button>

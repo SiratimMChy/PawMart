@@ -6,6 +6,7 @@ import auth from '../firebase/firebase.config';
 import logo from '../assets/logo.png';
 import Swal from 'sweetalert2';
 import { MdDashboard } from 'react-icons/md';
+import { Sun, Moon } from 'lucide-react';
 
 const Navbar = () => {
     const { user } = useContext(AuthContext);
@@ -52,7 +53,7 @@ const Navbar = () => {
     };
 
     return (
-        <header className="sticky top-2 sm:top-3 z-50 w-full">
+        <header className="sticky top-2 sm:top-3 z-50 w-full pt-1">
         <div className="w-full max-w-7xl mx-auto px-2 sm:px-5 lg:px-7">
         <div className="navbar justify-between px-3 sm:px-5 bg-base-100/85 backdrop-blur-md border border-base-content/10 shadow-lg shadow-blue-600/5 rounded-2xl">
             <div className="navbar-start w-auto min-w-0">
@@ -92,21 +93,22 @@ const Navbar = () => {
 
 
                         <li className="block lg:hidden pt-2 border-t border-base-content/10 mt-2">
-                            <div className='flex items-center justify-between px-4 py-2'>
-                                <span className="font-semibold text-sm">Theme</span>
-                                <label className="toggle text-base-content cursor-pointer">
-                                    <input
-                                        type="checkbox"
-                                        checked={isChecked}
-                                        onChange={handleThemeChange}
-                                        aria-label="Toggle dark mode"
-                                    />
-
-                                    <svg aria-label="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g strokeLinejoin="round" strokeLinecap="round" strokeWidth="2" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></g></svg>
-
-                                    <svg aria-label="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g strokeLinejoin="round" strokeLinecap="round" strokeWidth="2" fill="none" stroke="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></g></svg>
-                                </label>
-                            </div>
+                            <button
+                                type="button"
+                                onClick={handleThemeChange}
+                                className="flex items-center justify-between w-full px-4 py-2.5 rounded-lg hover:bg-base-200 transition-colors"
+                            >
+                                <span className="font-semibold text-sm">
+                                    {isChecked ? 'Light Mode' : 'Dark Mode'}
+                                </span>
+                                <span className="w-8 h-8 rounded-lg bg-base-200 border border-base-content/10 flex items-center justify-center">
+                                    {isChecked ? (
+                                        <Sun className="w-4 h-4 text-amber-400" />
+                                    ) : (
+                                        <Moon className="w-4 h-4 text-blue-600" />
+                                    )}
+                                </span>
+                            </button>
                         </li>
                     </ul>
                 </div>
@@ -139,18 +141,19 @@ const Navbar = () => {
 
             <div className="navbar-end w-auto shrink-0 flex items-center gap-2 sm:gap-3">
                 <div className='shrink-0 lg:block hidden'>
-                    <label className="toggle text-base-content cursor-pointer hover:scale-110 transition-transform duration-200">
-                        <input
-                            type="checkbox"
-                            checked={isChecked}
-                            onChange={handleThemeChange}
-                            aria-label="Toggle dark mode"
-                        />
-
-                        <svg aria-label="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g strokeLinejoin="round" strokeLinecap="round" strokeWidth="2" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></g></svg>
-
-                        <svg aria-label="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g strokeLinejoin="round" strokeLinecap="round" strokeWidth="2" fill="none" stroke="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></g></svg>
-                    </label>
+                    <button
+                        type="button"
+                        onClick={handleThemeChange}
+                        aria-label={isChecked ? "Switch to light mode" : "Switch to dark mode"}
+                        title={isChecked ? "Switch to light mode" : "Switch to dark mode"}
+                        className="w-10 h-10 rounded-xl bg-base-200/80 hover:bg-base-200 border border-base-content/10 flex items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer"
+                    >
+                        {isChecked ? (
+                            <Sun className="w-[18px] h-[18px] text-amber-400 transition-transform duration-300" />
+                        ) : (
+                            <Moon className="w-[18px] h-[18px] text-blue-600 transition-transform duration-300" />
+                        )}
+                    </button>
                 </div>
 
                 {user && (

@@ -38,7 +38,7 @@ const categories = [
 
 const CategoryCards = () => {
   return (
-    <section className="page-container pt-14 pb-12">
+    <section className="page-container pt-20 sm:pt-24 pb-12">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
         <div>

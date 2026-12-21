@@ -30,7 +30,7 @@ const WhyAdopt = () => {
     ];
 
     return (
-        <section className="py-20 bg-base-200 relative overflow-hidden">
+        <section className="py-20 bg-base-100 relative overflow-hidden">
 
             {/* Soft floating glow */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
@@ -62,16 +62,16 @@ const WhyAdopt = () => {
                         return (
                             <div
                                 key={index}
-                                className="card bg-base-100 w-full max-w-lg shadow-sm border border-base-content/10 flex flex-col h-full p-8"
+                                className="group bg-base-100 w-full rounded-2xl border border-base-content/10 hover:border-primary/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full p-7"
                             >
                                 {/* Icon */}
-                                <div className="w-16 h-16 bg-linear-to-r from-blue-600 to-cyan-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
-                                    <Icon className="w-8 h-8 text-white" />
+                                <div className="w-14 h-14 bg-linear-to-r from-blue-600/10 to-cyan-600/10 text-primary group-hover:from-blue-600 group-hover:to-cyan-600 group-hover:text-white rounded-2xl flex items-center justify-center mb-5 transition-all duration-300">
+                                    <Icon className="w-7 h-7" />
                                 </div>
 
                                 {/* Title & Description */}
                                 <div className="flex-1">
-                                    <h3 className="text-xl font-bold text-base-content mb-3">
+                                    <h3 className="text-xl font-bold text-base-content mb-2.5 group-hover:text-primary transition-colors">
                                         {benefit.title}
                                     </h3>
                                     <p className="text-base-content/70 text-sm leading-relaxed">

@@ -111,9 +111,18 @@ const DashboardHome = () => {
   return (
     <div className="space-y-4 sm:space-y-6 p-3 sm:p-4 lg:p-6">
       {/* Header */}
-      <div className="bg-linear-to-r from-blue-600 to-cyan-600 rounded-xl shadow-lg p-4 sm:p-6 lg:p-8 text-white">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-2">Dashboard Overview</h1>
-        <p className="text-sm sm:text-base lg:text-lg text-white/90">Welcome back, {user?.displayName}! Here's your account summary.</p>
+      <div className="relative overflow-hidden bg-[#0b1324] rounded-2xl shadow-md p-5 sm:p-7 lg:p-8 text-white">
+        <div className="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-blue-600/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-16 left-1/3 w-48 h-48 rounded-full bg-cyan-500/20 blur-3xl" />
+        <div className="relative z-10">
+          <h1 className="text-2xl sm:text-3xl font-bold mb-1">
+            Dashboard{' '}
+            <span className="bg-linear-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+              Overview
+            </span>
+          </h1>
+          <p className="text-sm sm:text-base text-slate-300">Welcome back, {user?.displayName || 'User'}! Here&apos;s your account summary.</p>
+        </div>
       </div>
 
       {/* Stats Cards */}
@@ -124,7 +133,7 @@ const DashboardHome = () => {
               <p className="text-xs sm:text-sm text-base-content/60 font-medium mb-1">Total Listings</p>
               <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold">{totalListings}</h3>
             </div>
-            <div className="bg-blue-100 p-3 rounded-lg shrink-0 ml-2">
+            <div className="bg-blue-600/10 p-3 rounded-xl shrink-0 ml-2">
               <Package className="w-6 h-6 sm:w-7 sm:h-7 text-blue-600" />
             </div>
           </div>
@@ -136,7 +145,7 @@ const DashboardHome = () => {
               <p className="text-xs sm:text-sm text-base-content/60 font-medium mb-1">Total Orders</p>
               <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold">{totalOrders}</h3>
             </div>
-            <div className="bg-cyan-100 p-3 rounded-lg shrink-0 ml-2">
+            <div className="bg-cyan-600/10 p-3 rounded-xl shrink-0 ml-2">
               <ShoppingCart className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-600" />
             </div>
           </div>
@@ -148,8 +157,8 @@ const DashboardHome = () => {
               <p className="text-xs sm:text-sm text-base-content/60 font-medium mb-1">Total Revenue</p>
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold truncate">{totalRevenue.toFixed(0)} ৳</h3>
             </div>
-            <div className="bg-green-100 p-3 rounded-lg shrink-0 ml-2">
-              <DollarSign className="w-6 h-6 sm:w-7 sm:h-7 text-green-600" />
+            <div className="bg-linear-to-r from-blue-600/10 to-cyan-600/10 p-3 rounded-xl shrink-0 ml-2">
+              <DollarSign className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
             </div>
           </div>
         </div>
@@ -160,8 +169,8 @@ const DashboardHome = () => {
               <p className="text-xs sm:text-sm text-base-content/60 font-medium mb-1">Avg Order Value</p>
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold truncate">{avgOrderValue} ৳</h3>
             </div>
-            <div className="bg-purple-100 p-3 rounded-lg shrink-0 ml-2">
-              <TrendingUp className="w-6 h-6 sm:w-7 sm:h-7 text-purple-600" />
+            <div className="bg-linear-to-r from-blue-600/10 to-cyan-600/10 p-3 rounded-xl shrink-0 ml-2">
+              <TrendingUp className="w-6 h-6 sm:w-7 sm:h-7 text-secondary" />
             </div>
           </div>
         </div>

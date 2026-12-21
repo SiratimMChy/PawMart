@@ -75,28 +75,28 @@ const OrderPage = () => {
                 </div>
 
                 {/* Order Summary */}
-                <div className="bg-base-100 rounded-xl shadow-lg border border-base-content/10 p-6 mb-8">
-                    <h2 className="text-xl font-semibold mb-4">
+                <div className="bg-base-100 rounded-2xl shadow-sm border border-base-content/10 p-6 mb-6">
+                    <h2 className="text-lg font-bold mb-4">
                         Order Summary
                     </h2>
 
-                    <div className="flex flex-col sm:flex-row gap-6">
+                    <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
                         <img
                             src={service.imageUrl}
                             alt={service.name}
-                            className="w-32 h-32 object-cover rounded-lg border border-base-content/10"
+                            className="w-28 h-28 object-cover rounded-xl border border-base-content/10 shrink-0"
                         />
 
-                        <div className="flex-1">
-                            <h3 className="text-2xl font-bold mb-2">
+                        <div className="flex-1 min-w-0">
+                            <h3 className="text-xl sm:text-2xl font-bold mb-2">
                                 {service.name}
                             </h3>
 
-                            <div className="space-y-1 text-sm opacity-80">
-                                <p><span className="font-medium">Category:</span> {service.category}</p>
-                                <p><span className="font-medium">Location:</span> {service.location}</p>
-                                <p className="text-2xl font-bold text-primary mt-2">
-                                    ${service.price}
+                            <div className="space-y-1 text-sm text-base-content/75">
+                                <p><span className="font-semibold text-base-content">Category:</span> {service.category}</p>
+                                <p><span className="font-semibold text-base-content">Location:</span> {service.location}</p>
+                                <p className="text-2xl font-extrabold bg-linear-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mt-2">
+                                    {Number(service.price) === 0 ? 'Free (Adoption)' : `${service.price} ৳`}
                                 </p>
                             </div>
                         </div>
@@ -104,7 +104,7 @@ const OrderPage = () => {
                 </div>
 
                 {/* Order Form */}
-                <form onSubmit={handleOrder} className="bg-base-100 rounded-xl shadow-lg border border-base-content/10 p-6 lg:p-8">
+                <form onSubmit={handleOrder} className="bg-base-100 rounded-2xl shadow-sm border border-base-content/10 p-6 lg:p-8">
                     <h2 className="text-2xl font-bold mb-6">
                         Order Information
                     </h2>
@@ -169,12 +169,12 @@ const OrderPage = () => {
                     </div>
 
                     {/* Actions */}
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8 pt-6 border-t border-base-content/10">
-                        <button type="button" onClick={() => navigate(-1)} className="btn btn-warning">
+                    <div className="flex flex-col sm:flex-row gap-3 justify-end mt-8 pt-6 border-t border-base-content/10">
+                        <button type="button" onClick={() => navigate(-1)} className="btn bg-transparent border border-error/40 hover:bg-error/10 text-error shadow-none rounded-xl font-semibold">
                             Cancel Order
                         </button>
-                        <button type="submit"  className="btn bg-linear-to-r from-blue-600 to-cyan-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition" >
-                            Confirm & Place Order
+                        <button type="submit" className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none shadow-none rounded-xl font-semibold px-6">
+                            Confirm &amp; Place Order
                         </button>
                     </div>
                 </form>

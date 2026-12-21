@@ -66,18 +66,18 @@ const PhotoUploadInput = ({
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={processing}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border-2 border-dashed border-base-content/25 hover:border-primary bg-base-200/50 hover:bg-base-200 transition-all text-left cursor-pointer"
+        className="w-full flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl border-2 border-dashed border-base-content/25 hover:border-primary bg-base-200/50 hover:bg-base-200 transition-all text-left cursor-pointer"
       >
         <div className="flex items-center gap-3 min-w-0">
           {value ? (
             <img
               src={value}
               alt="Selected preview"
-              className="w-12 h-12 rounded-lg object-cover border border-base-content/10 shrink-0"
+              className="w-10 h-10 rounded-lg object-cover border border-base-content/10 shrink-0"
             />
           ) : (
-            <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <Paperclip className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <Paperclip className="w-4 h-4" />
             </div>
           )}
 

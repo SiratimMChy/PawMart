@@ -5,7 +5,8 @@ import auth from '../firebase/firebase.config';
 import { AuthContext } from '../Provider/AuthProvider';
 import { FcGoogle } from "react-icons/fc";
 import { toast } from 'react-toastify';
-import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ArrowLeft, ArrowRight, PawPrint, ShieldCheck, HeartHandshake } from 'lucide-react';
+import logo from '../assets/logo.png';
 
 const getAuthErrorMessage = (code) => {
     switch (code) {
@@ -50,7 +51,7 @@ const Login = () => {
             .finally(() => {
                 setIsLoading(false);
             });
-    }
+    };
 
     const SignInWithGoogle = () => {
         handleSignupWithGoogle()
@@ -63,7 +64,7 @@ const Login = () => {
             .catch((error) => {
                 console.log(error);
             });
-    }
+    };
 
     const hanldeforget = (e) => {
         e.preventDefault();
@@ -73,121 +74,189 @@ const Login = () => {
             return;
         }
         navigate(`/forgetpassword/${emailInput}`);
-    }
+    };
 
     return (
-        <div className='flex items-center justify-center min-h-[calc(100vh-5rem)] px-4 py-10 bg-base-200'>
+        <section className='flex items-center justify-center min-h-screen px-4 py-6 bg-base-200/60'>
             <title>Login</title>
-            
-            <div className="w-full max-w-md">
-                {/* Card Container */}
-                <div className="bg-base-100 rounded-2xl shadow-2xl border border-base-content/10 overflow-hidden">
-                    {/* Header with Gradient */}
-                    <div className="bg-linear-to-r from-blue-600 to-cyan-600 px-8 py-6 text-center">
-                        <h2 className="text-3xl font-bold text-white mb-2">Welcome Back!</h2>
-                        <p className="text-white/90 text-sm">Login to access your account</p>
+
+            <div className="w-full max-w-4xl bg-base-100 rounded-3xl shadow-xl border border-base-content/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                {/* Left Brand Panel */}
+                <div className="hidden lg:flex lg:col-span-5 relative flex-col justify-between p-10 bg-[#0b1324] text-white overflow-hidden">
+                    <div className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blue-600/25 blur-3xl" />
+                    <div className="pointer-events-none absolute -bottom-24 right-0 w-64 h-64 rounded-full bg-cyan-500/20 blur-3xl" />
+
+                    <Link to="/" className="relative z-10 inline-flex items-center gap-2.5 w-fit">
+                        <img src={logo} alt="PawMart Logo" className="w-9 h-9" />
+                        <span className="text-xl font-extrabold bg-linear-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+                            PawMart
+                        </span>
+                    </Link>
+
+                    <div className="relative z-10 space-y-6 my-8">
+                        <div>
+                            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300/90 mb-3">
+                                <span className="w-5 h-px bg-linear-to-r from-blue-400 to-cyan-300" />
+                                Welcome Back
+                            </div>
+                            <h2 className="text-3xl font-bold leading-tight tracking-tight">
+                                Your trusted{' '}
+                                <span className="bg-linear-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+                                    pet community
+                                </span>{' '}
+                                awaits.
+                            </h2>
+                        </div>
+
+                        <div className="space-y-3 text-sm text-slate-300/90">
+                            <div className="flex items-center gap-3">
+                                <span className="w-8 h-8 rounded-lg bg-white/10 text-cyan-300 flex items-center justify-center shrink-0">
+                                    <PawPrint className="w-4 h-4" />
+                                </span>
+                                <span>Manage your pet listings &amp; orders</span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <span className="w-8 h-8 rounded-lg bg-white/10 text-cyan-300 flex items-center justify-center shrink-0">
+                                    <HeartHandshake className="w-4 h-4" />
+                                </span>
+                                <span>Connect with caring local adopters</span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <span className="w-8 h-8 rounded-lg bg-white/10 text-cyan-300 flex items-center justify-center shrink-0">
+                                    <ShieldCheck className="w-4 h-4" />
+                                </span>
+                                <span>Safe &amp; verified PawMart experience</span>
+                            </div>
+                        </div>
                     </div>
 
-                    {/* Form */}
-                    <form onSubmit={handleSubmit} className="p-8 space-y-5">
+                    <p className="relative z-10 text-xs text-slate-400">
+                        PawMart • Adoption &amp; Care
+                    </p>
+                </div>
+
+                {/* Right Form Panel */}
+                <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+                    <Link
+                        to="/"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-base-content/60 hover:text-primary transition-colors w-fit mb-5 group"
+                    >
+                        <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+                        <span>Back to Home</span>
+                    </Link>
+
+                    <div className="mb-6">
+                        <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                            <span className="w-4 h-px bg-linear-to-r from-blue-600 to-cyan-600" />
+                            Account Access
+                        </span>
+                        <h1 className="text-2xl sm:text-3xl font-extrabold text-base-content tracking-tight">
+                            Login to{' '}
+                            <span className="bg-linear-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+                                PawMart
+                            </span>
+                        </h1>
+                        <p className="text-sm text-base-content/65 mt-1">
+                            Enter your credentials to continue.
+                        </p>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="space-y-4">
                         {/* Email Field */}
                         <div className="form-control">
-                            <label className="label">
-                                <span className="label-text font-semibold flex items-center gap-2">
-                                    <Mail className="w-4 h-4 text-blue-600" />
-                                    Email Address
-                                </span>
+                            <label className="label py-1">
+                                <span className="label-text text-sm font-semibold">Email Address</span>
                             </label>
-                            <input 
-                                name='email' 
-                                type="email" 
-                                className="input input-bordered w-full focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all" 
-                                placeholder="Enter your email" 
-                                required 
-                            />
+                            <label className="input input-bordered rounded-xl flex items-center gap-2.5 w-full bg-base-100 focus-within:border-primary focus-within:outline-none">
+                                <Mail className="w-4 h-4 text-primary shrink-0" />
+                                <input
+                                    name='email'
+                                    type="email"
+                                    className="grow text-sm"
+                                    placeholder="you@example.com"
+                                    required
+                                />
+                            </label>
                         </div>
 
                         {/* Password Field */}
                         <div className="form-control">
-                            <label className="label">
-                                <span className="label-text font-semibold flex items-center gap-2">
-                                    <Lock className="w-4 h-4 text-blue-600" />
-                                    Password
-                                </span>
-                            </label>
-                            <div className="relative">
-                                <input 
-                                    name='password' 
-                                    type={showPassword ? "text" : "password"} 
-                                    className="input input-bordered w-full pr-10 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all" 
-                                    placeholder="Enter your password" 
-                                    required 
+                            <div className="flex items-center justify-between py-1">
+                                <label className="label-text text-sm font-semibold">Password</label>
+                                <button
+                                    type="button"
+                                    onClick={hanldeforget}
+                                    className="text-xs text-primary hover:underline font-semibold cursor-pointer"
+                                >
+                                    Forgot password?
+                                </button>
+                            </div>
+                            <label className="input input-bordered rounded-xl flex items-center gap-2.5 w-full bg-base-100 focus-within:border-primary focus-within:outline-none">
+                                <Lock className="w-4 h-4 text-primary shrink-0" />
+                                <input
+                                    name='password'
+                                    type={showPassword ? "text" : "password"}
+                                    className="grow text-sm"
+                                    placeholder="Enter your password"
+                                    required
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(prev => !prev)}
                                     aria-label={showPassword ? "Hide password" : "Show password"}
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-base-content/60 hover:text-base-content transition-colors"
+                                    className="text-base-content/50 hover:text-base-content transition-colors cursor-pointer"
                                 >
                                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                 </button>
-                            </div>
-                        </div>
-
-                        {/* Forgot Password */}
-                        <div className="text-right">
-                            <button 
-                                type="button" 
-                                onClick={hanldeforget} 
-                                className="text-sm text-primary hover:underline font-medium transition-all"
-                            >
-                                Forgot password?
-                            </button>
+                            </label>
                         </div>
 
                         {/* Login Button */}
-                        <button 
-                            type="submit" 
+                        <button
+                            type="submit"
                             disabled={isLoading}
-                            className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold w-full border-none shadow-md hover:shadow-lg transition-all duration-300 disabled:opacity-70"
+                            className="group btn w-full bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none shadow-none rounded-xl font-semibold mt-2 disabled:opacity-70"
                         >
                             {isLoading ? (
                                 <>
                                     <span className="loading loading-spinner loading-sm"></span>
                                     Logging in...
                                 </>
-                            ) : 'Login'}
+                            ) : (
+                                <>
+                                    <span>Login</span>
+                                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                                </>
+                            )}
                         </button>
 
                         {/* Divider */}
-                        <div className="divider text-sm text-base-content/60">OR</div>
+                        <div className="divider text-xs text-base-content/50 my-3">OR</div>
 
                         {/* Google Sign In */}
-                        <button 
-                            type="button" 
-                            onClick={SignInWithGoogle} 
-                            className="btn btn-outline w-full hover:bg-base-200 border-2 hover:border-blue-600 transition-all duration-300 flex items-center justify-center gap-2 group"
+                        <button
+                            type="button"
+                            onClick={SignInWithGoogle}
+                            className="btn w-full bg-transparent border border-base-content/20 hover:border-primary hover:bg-primary/5 text-base-content rounded-xl shadow-none font-semibold flex items-center justify-center gap-2.5"
                         >
-                            <FcGoogle className="text-2xl group-hover:scale-110 transition-transform" />
-                            <span className="font-semibold">Continue with Google</span>
+                            <FcGoogle className="text-xl" />
+                            <span>Continue with Google</span>
                         </button>
 
                         {/* Sign Up Link */}
-                        <div className="text-center pt-4 border-t border-base-content/10">
-                            <p className="text-sm text-base-content/70">
-                                Don't have an account?{' '}
-                                <Link 
-                                    className='text-blue-600 font-semibold hover:text-blue-700 hover:underline transition-all' 
-                                    to="/signup"
-                                >
-                                    Register Now
-                                </Link>
-                            </p>
-                        </div>
+                        <p className="text-center text-sm text-base-content/70 pt-3">
+                            Don&apos;t have an account?{' '}
+                            <Link
+                                className='text-primary font-semibold hover:underline'
+                                to="/signup"
+                            >
+                                Create Account
+                            </Link>
+                        </p>
                     </form>
                 </div>
             </div>
-        </div>
+        </section>
     );
 };
 

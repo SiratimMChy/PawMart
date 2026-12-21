@@ -179,7 +179,7 @@ export default function ProfessionalPetCareTips() {
                             placeholder="Search tips..."
                             value={searchTerm}
                             onChange={e => setSearchTerm(e.target.value)}
-                            className="w-full pl-12 pr-4 py-3 border border-base-content/20 rounded-lg bg-base-100 text-base-content focus:outline-none focus:border-primary transition-colors duration-300"
+                            className="w-full pl-12 pr-4 py-3 border border-base-content/20 rounded-xl bg-base-100 text-base-content focus:outline-none focus:border-primary transition-colors duration-300"
                         />
                     </div>
                     <div className="flex flex-wrap gap-2 justify-center">
@@ -187,9 +187,9 @@ export default function ProfessionalPetCareTips() {
                             <button
                                 key={cat}
                                 onClick={() => setFilterCategory(cat)}
-                                className={`px-6 py-2 rounded-lg font-semibold transition-all duration-300 ${filterCategory === cat
-                                    ? "bg-linear-to-r from-blue-600 to-cyan-600 text-white shadow-lg"
-                                    : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100"
+                                className={`px-6 py-2 rounded-xl font-semibold transition-all duration-300 ${filterCategory === cat
+                                    ? "bg-linear-to-r from-blue-600 to-cyan-600 text-white shadow-sm"
+                                    : "bg-base-100 text-base-content/80 border border-base-content/15 hover:bg-base-200"
                                     }`}
                             >
                                 {cat}
@@ -206,20 +206,20 @@ export default function ProfessionalPetCareTips() {
                         return (
                             <div
                                 key={tip.id}
-                                className="bg-base-100 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer border border-base-content/10 group"
+                                className="bg-base-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer border border-base-content/10 hover:border-primary/40 group"
                                 onClick={() => setSelectedTip(tip)}
                             >
                                 <div className="relative h-56 overflow-hidden">
                                     <img
                                         src={tip.image}
                                         alt={tip.title}
-                                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     />
                                     <div className={`absolute top-4 left-4 ${tip.color} text-white px-3 py-1 rounded-full text-sm font-bold flex items-center gap-2 shadow-lg`}>
                                         <IconComponent className="w-4 h-4" />
                                         {tip.tag}
                                     </div>
-                                    <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-base-content">
+                                    <div className="absolute bottom-4 left-4 bg-base-100/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-base-content border border-base-content/10">
                                         {tip.category}
                                     </div>
                                 </div>
@@ -250,12 +250,12 @@ export default function ProfessionalPetCareTips() {
             {/* Modal */}
             {selectedTip && (
                 <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                    <div className="bg-base-100 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-base-content/10">
+                    <div className="bg-base-100 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-base-content/10">
                         <div className="relative">
                             <img
                                 src={selectedTip.image}
                                 alt={selectedTip.title}
-                                className="w-full h-80 object-cover rounded-t-lg"
+                                className="w-full h-80 object-cover rounded-t-2xl"
                             />
                             <button
                                 onClick={() => setSelectedTip(null)}
@@ -266,7 +266,7 @@ export default function ProfessionalPetCareTips() {
                         </div>
                         <div className="p-8">
                             <div className="flex items-center gap-4 mb-6">
-                                <div className={`w-16 h-16 ${selectedTip.color} rounded-lg flex items-center justify-center shadow-lg`}>
+                                <div className={`w-16 h-16 ${selectedTip.color} rounded-2xl flex items-center justify-center shadow-sm`}>
                                     {React.createElement(selectedTip.icon, { className: "w-8 h-8 text-white" })}
                                 </div>
                                 <div>

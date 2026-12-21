@@ -1,69 +1,79 @@
 import React, { useEffect, useState } from 'react';
-import { motion as Motion } from "motion/react";
 import { Link } from 'react-router';
-import { MdOutlineCategory, MdOutlineLocationOn } from "react-icons/md";
-import { TbCurrencyTaka } from "react-icons/tb";
+import { ArrowRight } from 'lucide-react';
+import ListingCard from '../component/ListingCard';
 
 const LatestListings = () => {
     const [listings, setListings] = useState([]);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        let cancelled = false;
         fetch('https://pawmart-beige.vercel.app/latest-listings')
             .then(res => res.json())
-            .then(data => setListings(data))
-            .catch(err => console.log(err));
+            .then(data => {
+                if (!cancelled) {
+                    setListings(Array.isArray(data) ? data : []);
+                }
+            })
+            .catch(err => console.log(err))
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
+        return () => {
+            cancelled = true;
+        };
     }, []);
 
     return (
-        <section className="page-container mt-4 pb-25">
-            <h1 className="text-3xl font-bold mb-6 text-center">Latest Listings</h1>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center mt-4 mb-8">
-                {listings.map(listing => (
-                    <Motion.div
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1, transition: { duration: 2 } }}
-                        key={listing._id}
-                        className="card bg-base-100 w-full max-w-lg shadow-sm border border-base-content/10 flex flex-col h-full"
-                    >
-                        <figure>
-                            <img
-                                src={listing?.imageUrl}
-                                alt={listing?.name}
-                                loading="lazy"
-                                className="w-full h-64 object-cover"
-                            />
-                        </figure>
+        <section className="page-container pt-6 pb-16">
+            {/* Section Header */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+                <div>
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                        <span className="w-5 h-px bg-linear-to-r from-blue-600 to-cyan-600" />
+                        Fresh Arrivals
+                    </span>
+                    <h2 className="text-3xl sm:text-4xl font-bold text-base-content tracking-tight">
+                        Latest{' '}
+                        <span className="bg-linear-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+                            Listings
+                        </span>
+                    </h2>
+                </div>
 
-                        <div className="card-body p-5 flex-1 flex flex-col justify-between">
-                            <div>
-                                <h2 className="card-title mb-2 font-bold">{listing?.name}</h2>
-                                <div className="flex justify-between">
-                                    <h5 className="flex items-center gap-1 text-lg font-medium">
-                                        <span className="font-bold"><MdOutlineCategory className="font-bold" /></span> {listing?.category}
-                                    </h5>
-                                    <h5 className="flex items-center gap-1 text-lg font-medium">
-                                        <span className="font-bold"><MdOutlineLocationOn className="font-bold" /> </span>{listing?.location}
-                                    </h5>
+                <Link
+                    to="/PetsAndSupplies"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-base-content/75 hover:text-primary transition-colors duration-200 group self-start sm:self-auto"
+                >
+                    <span>View All</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+            </div>
+
+            {loading ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                    {Array.from({ length: 4 }).map((_, idx) => (
+                        <div key={idx} className="bg-base-100 rounded-2xl overflow-hidden border border-base-content/10">
+                            <div className="skeleton h-56 w-full rounded-none" />
+                            <div className="p-5 space-y-3">
+                                <div className="skeleton h-5 w-3/4" />
+                                <div className="skeleton h-4 w-1/2" />
+                                <div className="flex justify-between items-center pt-3">
+                                    <div className="skeleton h-6 w-16" />
+                                    <div className="skeleton h-8 w-24 rounded-xl" />
                                 </div>
                             </div>
-
-                            <div className="flex justify-between mt-4 items-center">
-                                <h2 className="flex items-center font-bold text-2xl">
-                                    <span>{listing?.price}</span>
-                                    <TbCurrencyTaka className="w-6 h-6" />
-                                </h2>
-
-                                <Link
-                                    to={`/details/${listing?._id}`}
-                                    className="btn bg-linear-to-r from-blue-600 to-cyan-600 text-white rounded-lg"
-                                >
-                                    See Details
-                                </Link>
-                            </div>
                         </div>
-                    </Motion.div>
-                ))}
-            </div>
+                    ))}
+                </div>
+            ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                    {listings.map(listing => (
+                        <ListingCard key={listing._id} listing={listing} />
+                    ))}
+                </div>
+            )}
         </section>
     );
 };

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Search, Heart, Shield, ExternalLink, Sparkles } from 'lucide-react';
+import { Phone, Mail, MapPin, Search, Heart, Shield, ExternalLink } from 'lucide-react';
 
 const BDAnimalOrg = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -372,6 +372,17 @@ const BDAnimalOrg = () => {
       facebook: "https://www.facebook.com/OldBrahmaputraAnimalRescue",
       description: "Emergency animal rescue organization providing 24/7 rescue services, medical care, rehabilitation, and adoption programs.",
       specialty: "Emergency Rescue Services"
+    },
+    {
+      id: 33,
+      name: "RobinHood The Animal Rescuer",
+      division: "Dhaka",
+      location: "Tilpapara Road No. 9, Khilgaon, Dhaka",
+      phone: "+880 1970-737283",
+      email: "contact@robinhoodrescue.org",
+      facebook: "https://www.robinhoodrescue.org",
+      description: "Voluntary animal welfare organization founded in 2010, providing emergency rescue, medical treatment, shelter, and advocacy for stray and injured animals.",
+      specialty: "Emergency Rescue & Shelter"
     }
   ];
 
@@ -387,130 +398,149 @@ const BDAnimalOrg = () => {
   });
 
   return (
-    <section className="py-20 bg-base-200 relative overflow-hidden">
-      {/* Soft floating glow */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style={{ animationDelay: '2s' }}></div>
+    <section className="py-10 sm:py-12 pb-20 bg-base-200/40 min-h-[75vh]">
+      <title>Animal Welfare Organizations</title>
 
-      <div className="page-container relative z-10">
-        
+      <div className="page-container">
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-linear-to-r from-blue-600 to-cyan-600 text-white px-4 py-2 rounded-full text-sm font-semibold mb-4">
-            <Sparkles className="w-4 h-4" />
+        <div className="mb-8">
+          <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+            <span className="w-5 h-px bg-linear-to-r from-blue-600 to-cyan-600" />
             Verified Organizations
-          </div>
-          
-          <h2 className="text-4xl font-extrabold text-base-content mb-6">
-            Animal Welfare <span className="bg-linear-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">Organizations</span>
-          </h2>
-          
-          <p className="text-base-content/70 max-w-3xl mx-auto text-lg leading-relaxed">
-            Connect with trusted animal welfare organizations across Bangladesh for rescue, adoption, and emergency care. 
-            These verified organizations work tirelessly to protect and care for animals in need.
+          </span>
+
+          <h1 className="text-3xl sm:text-4xl font-bold text-base-content tracking-tight mb-3">
+            Animal Welfare{' '}
+            <span className="bg-linear-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+              Organizations
+            </span>
+          </h1>
+
+          <p className="text-base-content/70 max-w-2xl text-sm sm:text-base leading-relaxed">
+            Connect with trusted animal welfare organizations across Bangladesh for rescue, adoption, and emergency care.
           </p>
         </div>
 
-        {/* Search & Filters */}
-        <div className="bg-base-100 rounded-2xl shadow-md p-6 mb-12 border border-base-content/10">
-          <div className="flex flex-col lg:flex-row gap-4">
-            
-            {/* Search */}
-            <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-base-content/40 w-5 h-5" />
+        {/* Search & Division Filter Bar */}
+        <div className="bg-base-100 rounded-2xl shadow-sm p-4 sm:p-5 mb-8 border border-base-content/10 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            {/* Search Input */}
+            <label className="input input-bordered flex items-center gap-2.5 flex-1 rounded-xl bg-base-100 focus-within:border-primary focus-within:outline-none">
+              <Search className="w-4 h-4 text-base-content/50 shrink-0" />
               <input
                 type="text"
-                placeholder="Search organizations, services..."
+                placeholder="Search organizations, services, or cities..."
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 border border-base-content/20 rounded-lg bg-base-200 text-base-content focus:outline-none focus:border-primary transition-colors"
+                className="grow text-sm"
               />
-            </div>
+              {searchTerm && (
+                <button
+                  type="button"
+                  onClick={() => setSearchTerm('')}
+                  className="text-xs text-base-content/50 hover:text-base-content cursor-pointer"
+                  aria-label="Clear search"
+                >
+                  Clear
+                </button>
+              )}
+            </label>
 
-            {/* Division Filter */}
-            <div className="flex flex-wrap gap-2">
+            {/* Division Select (quick & tidy) */}
+            <select
+              value={filterCity}
+              onChange={e => setFilterCity(e.target.value)}
+              aria-label="Filter by division"
+              className="select select-bordered rounded-xl w-full sm:w-52 bg-base-100 focus:border-primary focus:outline-none text-sm"
+            >
+              {divisions.map(division => (
+                <option key={division} value={division}>
+                  {division === 'All' ? 'All Divisions' : division}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Compact Division Pills + Results Count */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap gap-1.5">
               {divisions.map(division => (
                 <button
                   key={division}
+                  type="button"
                   onClick={() => setFilterCity(division)}
-                  className={`px-6 py-2 rounded-lg font-semibold transition-all duration-300 ${
+                  className={`px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
                     filterCity === division
-                      ? 'bg-linear-to-r from-blue-600 to-cyan-600 text-white shadow-lg'
-                      : 'bg-base-100 text-base-content border border-base-content/20 hover:bg-base-300'
+                      ? 'bg-linear-to-r from-blue-600 to-cyan-600 text-white'
+                      : 'bg-base-200/80 text-base-content/75 hover:bg-base-200 hover:text-primary'
                   }`}
                 >
-                  {division === 'All' ? 'All Divisions' : division}
+                  {division === 'All' ? 'All' : division}
                 </button>
               ))}
             </div>
-          </div>
 
-          {/* Results Count */}
-          <div className="mt-4 text-sm text-base-content/60">
-            Showing <span className="font-bold text-primary">{filteredOrgs.length}</span> organization{filteredOrgs.length !== 1 ? 's' : ''}
+            <div className="text-xs sm:text-sm text-base-content/60 shrink-0">
+              Showing <span className="font-bold text-primary">{filteredOrgs.length}</span> organization{filteredOrgs.length !== 1 ? 's' : ''}
+            </div>
           </div>
         </div>
 
         {/* Organizations Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
-          {filteredOrgs.map(org => {
-            return (
+        {filteredOrgs.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredOrgs.map(org => (
               <div
                 key={org.id}
-                className="bg-base-100 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 border border-base-content/10 group w-full max-w-lg"
+                className="group bg-base-100 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-base-content/10 hover:border-primary/40 w-full flex flex-col h-full"
               >
-                <div className="p-6">
-                  {/* Icon */}
-                  <div className="w-16 h-16 bg-linear-to-r from-blue-600 to-cyan-600 rounded-2xl flex items-center justify-center shadow-lg mb-4">
-                    <Heart className="w-8 h-8 text-white" />
-                  </div>
-
-                  {/* Name and Badge */}
-                  <div className="mb-4">
-                    <h3 className="text-sm  font-bold text-base-content mb-2">
-                      {org.name}
-                    </h3>
-                    <span className="inline-flex items-center gap-1 bg-linear-to-r from-blue-600 to-cyan-600 text-white px-2.5 py-1 rounded-full text-xs font-semibold">
-                      <Shield className="w-3 h-3" />
-                      Verified
-                    </span>
-                  </div>
-
-                  {/* Specialty */}
-                  <p className="text-sm font-medium bg-linear-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-3">
-                    {org.specialty}
-                  </p>
-
-                  {/* Description */}
-                  <p className="text-base-content/70 text-xs mb-4 leading-relaxed line-clamp-3">
-                    {org.description}
-                  </p>
-
-                  {/* Contact Information */}
-                  <div className="space-y-2 mb-4">
-                    {/* Location */}
-                    <div className="flex items-start gap-2">
-                      <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      <span className="text-base-content/80 text-xs">{org.location}</span>
+                <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    {/* Top Row: Icon + Verified Badge */}
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div className="w-11 h-11 bg-linear-to-r from-blue-600/10 to-cyan-600/10 text-primary group-hover:from-blue-600 group-hover:to-cyan-600 group-hover:text-white rounded-xl flex items-center justify-center transition-all duration-300">
+                        <Heart className="w-5 h-5" />
+                      </div>
+                      <span className="inline-flex items-center gap-1 bg-linear-to-r from-blue-600/10 to-cyan-600/10 text-primary border border-primary/20 px-2.5 py-1 rounded-full text-[11px] font-semibold">
+                        <Shield className="w-3 h-3" />
+                        Verified
+                      </span>
                     </div>
 
-                    {/* Phone */}
-                    <a 
-                      href={`tel:${org.phone.replace(/\s/g, '')}`}
-                      className="flex items-start gap-2 text-base-content/80 text-xs hover:text-primary transition-colors"
-                    >
-                      <Phone className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      <span>{org.phone}</span>
-                    </a>
+                    {/* Name & Specialty */}
+                    <h3 className="text-base font-bold text-base-content mb-1 group-hover:text-primary transition-colors">
+                      {org.name}
+                    </h3>
+                    <p className="text-xs font-semibold bg-linear-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-3">
+                      {org.specialty}
+                    </p>
 
-                    {/* Email */}
-                    <a 
-                      href={`mailto:${org.email}`}
-                      className="flex items-start gap-2 text-base-content/80 text-xs hover:text-primary transition-colors"
-                    >
-                      <Mail className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      <span className="break-all">{org.email}</span>
-                    </a>
+                    {/* Description */}
+                    <p className="text-base-content/70 text-xs mb-4 leading-relaxed line-clamp-3">
+                      {org.description}
+                    </p>
+
+                    {/* Contact Information */}
+                    <div className="space-y-2 pt-3 border-t border-base-content/10">
+                      <div className="flex items-start gap-2">
+                        <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <span className="text-base-content/80 text-xs">{org.location}</span>
+                      </div>
+                      <a
+                        href={`tel:${org.phone.replace(/\s/g, '')}`}
+                        className="flex items-start gap-2 text-base-content/80 text-xs hover:text-primary transition-colors"
+                      >
+                        <Phone className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <span>{org.phone}</span>
+                      </a>
+                      <a
+                        href={`mailto:${org.email}`}
+                        className="flex items-center gap-2 text-base-content/80 text-xs hover:text-primary transition-colors min-w-0"
+                      >
+                        <Mail className="w-4 h-4 text-primary shrink-0" />
+                        <span className="truncate">{org.email}</span>
+                      </a>
+                    </div>
                   </div>
 
                   {/* Facebook Button */}
@@ -518,48 +548,45 @@ const BDAnimalOrg = () => {
                     href={org.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-linear-to-r from-blue-600 to-cyan-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:shadow-lg transition-all duration-300"
+                    className="btn btn-sm w-full bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none shadow-none rounded-xl text-sm font-semibold"
                   >
                     <ExternalLink className="w-4 h-4" />
                     Visit Page
                   </a>
                 </div>
               </div>
-            );
-          })}
-        </div>
-
-        {/* No Results */}
-        {filteredOrgs.length === 0 && (
-          <div className="text-center py-16">
-            <Search className="w-20 h-20 text-base-content/20 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-base-content mb-2">No organizations found</h3>
-            <p className="text-base-content/60 mb-6">Try adjusting your search or filters</p>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-16 px-4 bg-base-100 rounded-2xl border border-base-content/10">
+            <Search className="w-12 h-12 text-base-content/25 mx-auto mb-3" />
+            <h3 className="text-xl font-bold text-base-content mb-2">No organizations found</h3>
+            <p className="text-sm text-base-content/60 mb-6">Try adjusting your search term or selecting a different division.</p>
             <button
+              type="button"
               onClick={() => {
                 setSearchTerm('');
                 setFilterCity('All');
               }}
-              className="px-6 py-3 bg-linear-to-r from-blue-600 to-cyan-600 text-white rounded-lg hover:shadow-lg transition-all font-semibold"
+              className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none shadow-none rounded-xl font-semibold px-6"
             >
-              Clear All Filters
+              Clear Filters
             </button>
           </div>
         )}
 
         {/* Emergency Notice */}
-        <div className="mt-12 bg-linear-to-r from-blue-600/10 to-cyan-600/10 border border-primary/20 rounded-lg p-8">
-          <div className="flex items-start gap-4">
-            <div className="w-16 h-16 bg-linear-to-r from-blue-600 to-cyan-600 rounded-2xl flex items-center justify-center shadow-lg shrink-0">
-              <Heart className="w-8 h-8 text-white" />
+        <div className="mt-10 bg-linear-to-r from-blue-600/10 to-cyan-600/10 border border-primary/20 rounded-2xl p-6 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+            <div className="w-12 h-12 bg-linear-to-r from-blue-600 to-cyan-600 rounded-xl flex items-center justify-center shrink-0">
+              <Heart className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h3 className="text-2xl font-bold text-base-content mb-3">
+              <h3 className="text-lg sm:text-xl font-bold text-base-content mb-1">
                 Found an Injured Animal?
               </h3>
-              <p className="text-base-content/70 text-lg leading-relaxed">
-                Contact any of the organizations above immediately. They provide emergency rescue services 
-                and are dedicated to helping animals in distress. Your quick action can save a life.
+              <p className="text-base-content/75 text-sm sm:text-base leading-relaxed">
+                Contact any of the verified organizations above immediately for emergency rescue and care. Your quick action can save a life.
               </p>
             </div>
           </div>

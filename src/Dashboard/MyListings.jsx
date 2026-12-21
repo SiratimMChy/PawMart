@@ -52,36 +52,50 @@ const MyListings = () => {
     }
     return (
 
-        <div className="px-4 md:px-8 lg:px-10 mt-8 mb-10">
+        <div className="p-2 sm:p-4 lg:p-6">
             <title>My Listings</title>
-            <div className="overflow-x-auto">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-base-content">My Listings</h1>
+                    <p className="text-sm text-base-content/60">Manage, edit, or remove your posted pets and supplies.</p>
+                </div>
+                <Link
+                    to="/dashboard/AddListing"
+                    className="btn btn-sm sm:btn-md bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none shadow-none rounded-xl font-semibold self-start sm:self-auto"
+                >
+                    + Add Listing
+                </Link>
+            </div>
+
+            <div className="bg-base-100 rounded-2xl border border-base-content/10 shadow-sm overflow-x-auto">
                 <table className="table">
-                    <thead>
+                    <thead className="bg-base-200/60">
                         <tr>
-                            <th>Name & Category</th>
+                            <th>Name &amp; Category</th>
                             <th>Price</th>
                             <th>Description</th>
-                            <th>Action</th>
+                            <th className="text-right">Action</th>
                         </tr>
                     </thead>
 
                     <tbody>
                         {myListings?.map(listing => (
-                            <tr key={listing._id}>
+                            <tr key={listing._id} className="hover:bg-base-200/40 transition-colors">
                                 <td>
                                     <div className="flex items-center gap-3">
                                         <div className="avatar">
-                                            <div className="mask mask-squircle h-16 w-16">
+                                            <div className="rounded-xl h-14 w-14 overflow-hidden border border-base-content/10">
                                                 <img
                                                     src={listing?.imageUrl}
                                                     alt={listing?.name || "Listing Image"}
+                                                    className="w-full h-full object-cover"
                                                 />
                                             </div>
                                         </div>
 
                                         <div>
-                                            <div className="font-bold">{listing?.name}</div>
-                                            <div className="text-sm opacity-70">
+                                            <div className="font-bold text-base-content">{listing?.name}</div>
+                                            <div className="text-xs text-primary font-medium">
                                                 {listing?.category}
                                             </div>
                                         </div>
@@ -89,20 +103,33 @@ const MyListings = () => {
                                 </td>
 
                                 <td>
-                                    <div className="text-sm opacity-70">{listing?.price} ৳</div>
+                                    <div className="text-sm font-semibold">
+                                        {Number(listing?.price) === 0 ? (
+                                            <span className="text-success">Free</span>
+                                        ) : `${listing?.price} ৳`}
+                                    </div>
                                 </td>
 
                                 <td>
-                                    <div className="text-sm opacity-70 w-64">
+                                    <div className="text-sm text-base-content/70 max-w-xs line-clamp-2">
                                         {listing?.description}
                                     </div>
                                 </td>
 
                                 <td>
-                                    <div className="flex gap-2">
-                                        <button onClick={() => handleDelete(listing?._id)} className="btn bg-red-600 btn-sm w-20 text-white font-semibold">Delete</button>
-                                        <Link to={`/UpdateDetails/${listing._id}`}>
-                                            <button className="btn bg-blue-600 btn-sm w-20 text-white font-semi">Edit</button></Link>
+                                    <div className="flex justify-end gap-2">
+                                        <Link
+                                            to={`/UpdateDetails/${listing._id}`}
+                                            className="btn btn-sm bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none shadow-none rounded-xl font-semibold px-4"
+                                        >
+                                            Edit
+                                        </Link>
+                                        <button
+                                            onClick={() => handleDelete(listing?._id)}
+                                            className="btn btn-sm bg-linear-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white border-none shadow-none rounded-xl font-semibold px-4"
+                                        >
+                                            Delete
+                                        </button>
                                     </div>
                                 </td>
                             </tr>

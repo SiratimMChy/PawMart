@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router';
+import { useParams, useNavigate, Link } from 'react-router';
 import { TbCurrencyTaka } from "react-icons/tb";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, MapPin, Mail, Tag, ShoppingBag } from "lucide-react";
 
 const ViewDetails = () => {
     const [service, setService] = useState(null);
@@ -49,84 +49,166 @@ const ViewDetails = () => {
         navigate(`/orderpage/${id}`);
     };
 
+    const isFree = Number(service?.price) === 0;
+
     return (
-        <div className="flex justify-center p-4 sm:p-6 lg:p-10 pb-24 bg-base-200 min-h-[70vh]">
+        <section className="bg-base-200/50 min-h-[75vh] py-8 sm:py-10 pb-20">
             <title>Listing Details</title>
 
-            {loading ? (
-                <div className="flex justify-center items-center min-h-[50vh]">
-                    <span className="loading loading-spinner loading-lg text-primary"></span>
-                </div>
-            ) : error || !service ? (
-                <div className="w-full max-w-md bg-base-100 rounded-2xl shadow-lg p-8 text-center self-center border border-base-content/10">
-                    <AlertCircle className="w-12 h-12 text-error mx-auto mb-3" />
-                    <h2 className="text-xl font-bold text-base-content mb-2">Listing Unavailable</h2>
-                    <p className="text-base-content/70 mb-6">{error}</p>
-                    <button
-                        type="button"
-                        onClick={() => navigate('/PetsAndSupplies')}
-                        className="btn bg-linear-to-r from-blue-600 to-cyan-600 text-white border-none rounded-lg"
-                    >
-                        Browse Listings
-                    </button>
-                </div>
-            ) : (
-                <div className="w-full max-w-4xl bg-base-100 shadow-lg rounded-2xl overflow-hidden border border-base-content/10">
-                    <img
-                        src={service.imageUrl}
-                        alt={service.name}
-                        className="w-full h-64 sm:h-96 lg:h-[500px] object-cover"
-                    />
+            <div className="page-container">
+                {/* Back Link */}
+                <button
+                    type="button"
+                    onClick={() => navigate(-1)}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-base-content/75 hover:text-primary transition-colors mb-6 cursor-pointer group"
+                >
+                    <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+                    <span>Back</span>
+                </button>
 
-                    <div className="p-4 sm:p-6 lg:p-8 text-base-content">
-                        <h1 className="text-2xl sm:text-3xl font-bold mb-4">
-                            {service.name}
-                        </h1>
-
-                        <div className="mb-6 space-y-2.5 text-sm sm:text-base">
-                            <p>
-                                <span className="font-semibold">Category: </span>
-                                <span className="text-base-content/80">{service.category}</span>
-                            </p>
-
-                            <p>
-                                <span className="font-semibold">Description: </span>
-                                <span className="text-base-content/80">{service.description}</span>
-                            </p>
-
-                            <p>
-                                <span className="font-semibold">Owner&apos;s Email: </span>
-                                <span className="text-base-content/80 break-all">{service.email}</span>
-                            </p>
-
-                            <p className="flex items-center gap-1">
-                                <span className="font-semibold">Price: </span>
-                                {Number(service.price) === 0 ? (
-                                    <span className="font-bold text-success">Free (Adoption)</span>
-                                ) : (
-                                    <span className="inline-flex items-center font-bold text-lg">
-                                        {service.price}
-                                        <TbCurrencyTaka className="w-5 h-5" />
-                                    </span>
-                                )}
-                            </p>
-
-                            <p>
-                                <span className="font-semibold">Location: </span>
-                                <span className="text-base-content/80">{service.location}</span>
-                            </p>
+                {loading ? (
+                    <div className="bg-base-100 rounded-3xl overflow-hidden shadow-sm border border-base-content/10 grid grid-cols-1 lg:grid-cols-12">
+                        <div className="lg:col-span-7 skeleton h-72 sm:h-96 lg:h-[500px] rounded-none" />
+                        <div className="lg:col-span-5 p-6 sm:p-8 space-y-5">
+                            <div className="skeleton h-8 w-3/4" />
+                            <div className="skeleton h-16 w-full rounded-2xl" />
+                            <div className="skeleton h-20 w-full" />
+                            <div className="space-y-3">
+                                <div className="skeleton h-5 w-2/3" />
+                                <div className="skeleton h-5 w-1/2" />
+                                <div className="skeleton h-5 w-3/4" />
+                            </div>
+                            <div className="skeleton h-12 w-full rounded-xl mt-4" />
                         </div>
-
+                    </div>
+                ) : error || !service ? (
+                    <div className="max-w-md mx-auto bg-base-100 rounded-3xl shadow-sm p-8 text-center border border-base-content/10">
+                        <div className="w-14 h-14 rounded-2xl bg-error/10 text-error flex items-center justify-center mx-auto mb-4">
+                            <AlertCircle className="w-7 h-7" />
+                        </div>
+                        <h2 className="text-xl font-bold text-base-content mb-2">Listing Unavailable</h2>
+                        <p className="text-sm text-base-content/70 mb-6">{error}</p>
                         <button
-                            className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none rounded-lg font-semibold transition w-full sm:w-auto"
-                            onClick={handleOrderClick}
+                            type="button"
+                            onClick={() => navigate('/PetsAndSupplies')}
+                            className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none shadow-none rounded-xl px-6"
                         >
-                            Adopt / Order Now
+                            Browse Listings
                         </button>
                     </div>
-                </div>
-            )}
-        </div>
+                ) : (
+                    <div className="bg-base-100 rounded-3xl overflow-hidden shadow-lg border border-base-content/10 grid grid-cols-1 lg:grid-cols-12">
+                        {/* Left: Clear Image */}
+                        <div className="lg:col-span-7 relative bg-base-200 overflow-hidden aspect-4/3 lg:aspect-auto lg:min-h-[480px]">
+                            <img
+                                src={service.imageUrl}
+                                alt={service.name}
+                                className="w-full h-full object-cover object-center"
+                            />
+                            {service.category && (
+                                <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-950/60 backdrop-blur-md text-white border border-white/15">
+                                    {service.category}
+                                </span>
+                            )}
+                        </div>
+
+                        {/* Right: Details Panel */}
+                        <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                            <div className="space-y-5">
+                                <div>
+                                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                                        <span className="w-4 h-px bg-linear-to-r from-blue-600 to-cyan-600" />
+                                        PawMart Listing
+                                    </span>
+                                    <h1 className="text-2xl sm:text-3xl font-extrabold text-base-content tracking-tight leading-tight">
+                                        {service.name}
+                                    </h1>
+                                </div>
+
+                                {/* Price Highlight */}
+                                <div className="rounded-2xl bg-base-200/70 border border-base-content/10 p-4 flex items-center justify-between">
+                                    <span className="text-xs font-semibold uppercase tracking-wider text-base-content/60">
+                                        {isFree ? 'Adoption Fee' : 'Price'}
+                                    </span>
+                                    {isFree ? (
+                                        <span className="px-3 py-1 rounded-full bg-success/15 text-success font-bold text-sm">
+                                            Free (Adoption)
+                                        </span>
+                                    ) : (
+                                        <span className="inline-flex items-center font-extrabold text-2xl sm:text-3xl bg-linear-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+                                            {service.price}
+                                            <TbCurrencyTaka className="w-7 h-7 text-cyan-600" />
+                                        </span>
+                                    )}
+                                </div>
+
+                                {/* Description */}
+                                <div>
+                                    <h2 className="text-xs font-bold uppercase tracking-wider text-base-content/60 mb-1.5">
+                                        Description
+                                    </h2>
+                                    <p className="text-sm sm:text-[15px] text-base-content/80 leading-relaxed">
+                                        {service.description}
+                                    </p>
+                                </div>
+
+                                {/* Metadata Rows */}
+                                <div className="space-y-3 pt-4 border-t border-base-content/10">
+                                    <div className="flex items-center gap-3 text-sm">
+                                        <span className="w-9 h-9 rounded-xl bg-linear-to-r from-blue-600/10 to-cyan-600/10 text-primary flex items-center justify-center shrink-0">
+                                            <Tag className="w-4 h-4" />
+                                        </span>
+                                        <div className="min-w-0">
+                                            <p className="text-[11px] text-base-content/55 font-medium">Category</p>
+                                            <p className="font-semibold text-base-content truncate">{service.category}</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-center gap-3 text-sm">
+                                        <span className="w-9 h-9 rounded-xl bg-linear-to-r from-blue-600/10 to-cyan-600/10 text-primary flex items-center justify-center shrink-0">
+                                            <MapPin className="w-4 h-4" />
+                                        </span>
+                                        <div className="min-w-0">
+                                            <p className="text-[11px] text-base-content/55 font-medium">Location</p>
+                                            <p className="font-semibold text-base-content truncate">{service.location}</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-center gap-3 text-sm">
+                                        <span className="w-9 h-9 rounded-xl bg-linear-to-r from-blue-600/10 to-cyan-600/10 text-primary flex items-center justify-center shrink-0">
+                                            <Mail className="w-4 h-4" />
+                                        </span>
+                                        <div className="min-w-0">
+                                            <p className="text-[11px] text-base-content/55 font-medium">Owner&apos;s Email</p>
+                                            <p className="font-semibold text-base-content break-all">{service.email}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Actions */}
+                            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button
+                                    type="button"
+                                    onClick={handleOrderClick}
+                                    className="group btn flex-1 bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none shadow-none rounded-xl font-semibold"
+                                >
+                                    <ShoppingBag className="w-4 h-4" />
+                                    <span>{isFree ? 'Adopt Now' : 'Order Now'}</span>
+                                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                                </button>
+                                <Link
+                                    to="/PetsAndSupplies"
+                                    className="btn bg-transparent border border-primary/45 hover:border-primary hover:bg-primary/10 text-primary shadow-none rounded-xl font-semibold px-6 transition-colors"
+                                >
+                                    More
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
+        </section>
     );
 };
 

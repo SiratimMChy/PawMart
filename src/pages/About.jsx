@@ -75,16 +75,16 @@ const About = () => {
                             return (
                                 <div
                                     key={index}
-                                    className="card bg-base-100 w-full max-w-lg shadow-sm border border-base-content/10 flex flex-col h-full p-8"
+                                    className="group bg-base-100 w-full rounded-2xl border border-base-content/10 hover:border-primary/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full p-7"
                                 >
                                     {/* Icon container */}
-                                    <div className="w-16 h-16 bg-linear-to-r from-blue-600 to-cyan-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
-                                        <Icon className="w-8 h-8 text-white" />
+                                    <div className="w-14 h-14 bg-linear-to-r from-blue-600/10 to-cyan-600/10 text-primary group-hover:from-blue-600 group-hover:to-cyan-600 group-hover:text-white rounded-2xl flex items-center justify-center mb-5 transition-all duration-300">
+                                        <Icon className="w-7 h-7" />
                                     </div>
 
                                     {/* Content */}
                                     <div className="flex-1">
-                                        <h3 className="text-xl font-bold text-base-content mb-3">
+                                        <h3 className="text-xl font-bold text-base-content mb-2.5 group-hover:text-primary transition-colors">
                                             {value.title}
                                         </h3>
                                         <p className="text-base-content/70 leading-relaxed text-sm">

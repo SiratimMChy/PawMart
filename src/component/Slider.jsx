@@ -29,7 +29,7 @@ const slides = [
     {
         img: img2,
         eyebrow: "Second Chances",
-        titleStart: "Adopt, Don't Shop -",
+        titleStart: "Adopt, Don't Shop ",
         titleAccent: "Change a Life.",
         titleEnd: "",
         subtitle: "Every adoption gives a loyal companion a safe, warm place to grow with your family.",
@@ -71,7 +71,7 @@ const Slider = () => {
     const [activeIndex, setActiveIndex] = useState(0);
 
     return (
-        <section className="page-container mt-5 sm:mt-6">
+        <section className="page-container mt-7 sm:mt-8">
             <div className="relative w-full rounded-3xl overflow-hidden">
                 <Swiper
                     loop={true}
@@ -106,7 +106,7 @@ const Slider = () => {
 
                                         <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] font-bold text-white tracking-tight leading-[1.12]">
                                             {slide.titleStart}{' '}
-                                            <span className="bg-linear-to-r from-blue-400 via-cyan-300 to-teal-200 bg-clip-text text-transparent">
+                                            <span className="bg-linear-to-r from-blue-400 via-cyan-300 to-cyan-200 bg-clip-text text-transparent">
                                                 {slide.titleAccent}
                                             </span>
                                             {slide.titleEnd ? ` ${slide.titleEnd}` : ''}
