@@ -15,30 +15,54 @@
     --color-secondary-content: #ffffff;
 }
 
+html,
+body {
+    overflow-x: clip;
+}
+
 .page-container {
-    @apply w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8;
+    @apply w-full max-w-7xl mx-auto px-2 sm:px-5 lg:px-7;
 }
 
 .hero-swiper {
-    --swiper-navigation-color: rgba(255, 255, 255, 0.8);
+    --swiper-navigation-color: rgba(255, 255, 255, 0.85);
     --swiper-navigation-size: 20px;
 }
 
+.hero-swiper .swiper-wrapper {
+    align-items: stretch;
+}
+
+.hero-swiper .swiper-slide {
+    height: auto;
+    display: flex;
+}
+
 .hero-swiper .swiper-pagination {
-    bottom: 18px !important;
+    bottom: 16px !important;
+    left: 0;
+    right: 0;
     text-align: left;
-    padding-left: 24px;
+    padding-left: 16px;
+    z-index: 30;
+}
+
+@media (max-width: 1023px) {
+    .hero-swiper .swiper-button-prev,
+    .hero-swiper .swiper-button-next {
+        top: 26%;
+    }
+}
+
+@media (min-width: 640px) {
+    .hero-swiper .swiper-pagination {
+        padding-left: 40px;
+    }
 }
 
 @media (min-width: 1024px) {
     .hero-swiper .swiper-pagination {
-        padding-left: 56px;
-    }
-}
-
-@media (min-width: 1280px) {
-    .hero-swiper .swiper-pagination {
-        padding-left: 64px;
+        padding-left: 48px;
     }
 }
 

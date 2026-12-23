@@ -72,7 +72,7 @@ const Slider = () => {
 
     return (
         <section className="page-container mt-7 sm:mt-8">
-            <div className="relative w-full rounded-3xl overflow-hidden">
+            <div className="relative w-full rounded-2xl overflow-hidden isolate">
                 <Swiper
                     loop={true}
                     effect="fade"
@@ -87,13 +87,13 @@ const Slider = () => {
                     }}
                     onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
                     modules={[Navigation, Pagination, Autoplay, EffectFade]}
-                    className="hero-swiper rounded-3xl overflow-hidden"
+                    className="hero-swiper w-full rounded-2xl overflow-hidden"
                 >
                     {slides.map((slide, index) => (
                         <SwiperSlide key={index}>
-                            <div className="relative flex flex-col-reverse lg:flex-row items-stretch w-full">
+                            <div className="relative flex flex-col-reverse lg:flex-row items-stretch w-full min-h-full">
                                 {/* Left: Dark Editorial Content Panel */}
-                                <div className="relative z-20 flex items-center w-full lg:w-[40%] xl:w-[36%] shrink-0 overflow-hidden bg-[#0b1324] px-6 sm:px-10 lg:pl-12 xl:pl-12 lg:pr-6 pt-5 pb-12 sm:py-8 lg:py-10">
+                                <div className="relative z-20 flex flex-1 lg:flex-initial items-center w-full lg:w-[40%] xl:w-[36%] shrink-0 overflow-hidden bg-[#0b1324] px-4 sm:px-10 lg:pl-12 xl:pl-12 lg:pr-6 pt-6 pb-14 sm:pt-8 sm:pb-14 lg:py-10">
                                     {/* Ambient subtle brand glow on left content panel */}
                                     <div className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blue-600/20 blur-3xl" />
                                     <div className="pointer-events-none absolute -bottom-24 right-0 w-64 h-64 rounded-full bg-cyan-500/15 blur-3xl" />
@@ -116,18 +116,18 @@ const Slider = () => {
                                             {slide.subtitle}
                                         </p>
 
-                                        <div className="flex flex-wrap items-center gap-3 pt-2">
+                                        <div className="flex flex-nowrap items-center gap-2 sm:gap-3 pt-2">
                                             <Link
                                                 to={slide.ctaTo}
-                                                className="group btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none shadow-none rounded-xl px-6 text-sm font-semibold transition-all duration-200"
+                                                className="group btn btn-sm sm:btn-md bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white border-none shadow-none rounded-xl px-3 sm:px-6 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200"
                                             >
                                                 <span>{slide.ctaText}</span>
-                                                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                                                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                                             </Link>
 
                                             <Link
                                                 to={slide.secondaryTo}
-                                                className="btn bg-transparent border border-cyan-400/50 hover:border-cyan-300 hover:bg-linear-to-r hover:from-blue-600/20 hover:to-cyan-600/20 text-white shadow-none rounded-xl px-5 text-sm font-semibold transition-all duration-200"
+                                                className="btn btn-sm sm:btn-md bg-transparent border border-cyan-400/50 hover:border-cyan-300 hover:bg-linear-to-r hover:from-blue-600/20 hover:to-cyan-600/20 text-white shadow-none rounded-xl px-3 sm:px-5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200"
                                             >
                                                 <span>{slide.secondaryText}</span>
                                             </Link>

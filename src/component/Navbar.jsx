@@ -54,7 +54,7 @@ const Navbar = () => {
 
     return (
         <header className="sticky top-2 sm:top-3 z-50 w-full pt-1">
-        <div className="w-full max-w-7xl mx-auto px-2 sm:px-5 lg:px-7">
+        <div className="page-container">
         <div className="navbar justify-between px-3 sm:px-5 bg-base-100/85 backdrop-blur-md border border-base-content/10 shadow-lg shadow-blue-600/5 rounded-2xl">
             <div className="navbar-start w-auto min-w-0">
                 <div className="dropdown">

@@ -60,10 +60,10 @@ const OrderPage = () => {
     }
 
     return (
-        <div className="min-h-screen bg-base-200 py-8 px-4 lg:py-12 lg:px-8">
+        <div className="min-h-screen bg-base-200 py-8 lg:py-12">
             <title>Place Order - PawMart</title>
 
-            <div className="max-w-5xl mx-auto text-base-content">
+            <div className="page-container text-base-content">
                 {/* Header */}
                 <div className="text-center mb-8">
                     <h1 className="text-4xl font-bold mb-2">

@@ -1,4 +1,4 @@
-import { Heart, Home, PawPrint, Sparkles, Stethoscope } from 'lucide-react';
+import { Heart, Home, PawPrint, Stethoscope } from 'lucide-react';
 import React from 'react';
 
 const WhyAdopt = () => {
@@ -30,33 +30,26 @@ const WhyAdopt = () => {
     ];
 
     return (
-        <section className="py-20 bg-base-100 relative overflow-hidden">
-
-            {/* Soft floating glow */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style={{ animationDelay: '2s' }}></div>
-
-            <div className="page-container relative z-10">
-
+        <section className="py-14 sm:py-16 bg-base-100 transition-colors duration-300">
+            <div className="page-container">
                 {/* Header */}
-                <div className="text-center mb-16">
-                    <div className="inline-flex items-center gap-2 bg-linear-to-r from-blue-600 to-cyan-600 text-white px-4 py-2 rounded-full text-sm font-semibold mb-4">
-                        <Sparkles className="w-4 h-4" />
+                <div className="text-center mb-10 sm:mb-12">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                        <span className="w-5 h-px bg-linear-to-r from-blue-600 to-cyan-600" />
                         Why Choose PawMart
-                    </div>
+                    </span>
 
-                    <h2 className="text-4xl font-extrabold mb-6 text-base-content">
+                    <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-base-content tracking-tight">
                         Adopt with <span className="bg-linear-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">Confidence</span>
                     </h2>
 
-                    <p className="text-base-content/70 max-w-3xl mx-auto text-lg leading-relaxed">
-                        At PawMart, we believe every pet deserves a loving home. Adoption doesn't just save lives it enriches yours.
-                        Join thousands of families who've found their perfect companion.
+                    <p className="text-base-content/70 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                        At PawMart, we believe every pet deserves a loving home. Adoption doesn&apos;t just save lives—it enriches yours.
                     </p>
                 </div>
 
                 {/* Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center mt-4 mb-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
                     {benefits.map((benefit, index) => {
                         const Icon = benefit.icon;
                         return (
