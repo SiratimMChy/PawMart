@@ -6,6 +6,7 @@ import { signOut } from 'firebase/auth';
 import auth from '../../firebase/firebase.config';
 import { AuthContext } from '../../Provider/AuthProvider';
 import logo from '../../assets/logo.png';
+import UserAvatar from '../UserAvatar';
 
 const Aside = ({ mobileOpen = false, onCloseMobile }) => {
   const { user } = useContext(AuthContext);
@@ -111,13 +112,7 @@ const Aside = ({ mobileOpen = false, onCloseMobile }) => {
             title={user?.displayName || user?.email}
           >
             <div className="w-8 h-8 rounded-full overflow-hidden ring-2 ring-primary/30 shrink-0">
-              {user?.photoURL ? (
-                <img src={user.photoURL} alt={user?.displayName || 'User'} className="w-full h-full object-cover" />
-              ) : (
-                <div className="w-full h-full bg-linear-to-r from-blue-600 to-cyan-600 text-white flex items-center justify-center text-xs font-bold">
-                  {(user?.displayName || user?.email || 'U').charAt(0).toUpperCase()}
-                </div>
-              )}
+              <UserAvatar key={user?.photoURL} user={user} textClass="text-xs" />
             </div>
             {(!isCollapsed || mobileOpen) && (
               <div className="min-w-0 leading-tight">

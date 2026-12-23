@@ -7,7 +7,7 @@ import PhotoUploadInput from '../component/PhotoUploadInput';
 const AddListing = () => {
     const { user } = useContext(AuthContext);
     const [price, setPrice] = useState(0);
-    const [imageUrl, setImageUrl] = useState('');
+    const [loading, setLoading] = useState(false);
 
     const categoryChange = (e) => {
         const category = e.target.value;
@@ -15,40 +15,50 @@ const AddListing = () => {
         else setPrice("");
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const form = e.target;
+        const file = form.imageUrl.files[0];
 
-        const fromData = {
-            name: form.name.value,
-            category: form.category.value,
-            price: price === "" ? 0 : parseInt(price),
-            location: form.location.value,
-            description: form.description.value,
-            imageUrl,
-            date: form.date.value,
-            email: form.email.value,
-        };
+        setLoading(true);
+        try {
+            const imgData = new FormData();
+            imgData.append('image', file);
+            const imgRes = await axios.post(
+                `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMGBB_API_KEY}`,
+                imgData
+            );
+            if (!imgRes.data.success) throw new Error('Photo upload failed');
 
-        axios.post("https://pawmart-beige.vercel.app/listings", fromData)
-            .then(res => {
-                if (res.data.acknowledged) {
-                    Swal.fire({
-                        title: "Successfully Added Listing",
-                        icon: "success"
-                    });
-                    form.reset();
-                    setImageUrl('');
-                }
-            })
-            .catch(err => {
-                console.log(err)
+            const fromData = {
+                name: form.name.value,
+                category: form.category.value,
+                price: price === "" ? 0 : parseInt(price),
+                location: form.location.value,
+                description: form.description.value,
+                imageUrl: imgRes.data.data.display_url,
+                date: form.date.value,
+                email: form.email.value,
+            };
+
+            const res = await axios.post("https://pawmart-beige.vercel.app/listings", fromData);
+            if (res.data.acknowledged) {
                 Swal.fire({
-                    icon: "error",
-                    title: "Oops...",
-                    text: "Something went wrong!"
+                    title: "Successfully Added Listing",
+                    icon: "success"
                 });
+                form.reset();
+            }
+        } catch (err) {
+            console.log(err);
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Something went wrong!"
             });
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -122,9 +132,9 @@ const AddListing = () => {
 
                 {/* Attach Image */}
                 <PhotoUploadInput
+                    id="listingImage"
+                    name="imageUrl"
                     label="Attach Photo"
-                    value={imageUrl}
-                    onChange={setImageUrl}
                     required
                 />
 
@@ -154,9 +164,11 @@ const AddListing = () => {
                 {/* Submit Button */}
                 <button
                     type="submit"
-                    className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 w-full text-white border-none shadow-none rounded-xl font-semibold mt-2"
+                    disabled={loading}
+                    className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 w-full text-white border-none shadow-none rounded-xl font-semibold mt-2 disabled:opacity-70"
                 >
-                    Submit Listing
+                    {loading ? <span className="loading loading-spinner loading-sm"></span> : null}
+                    <span>{loading ? 'Submitting...' : 'Submit Listing'}</span>
                 </button>
             </form>
         </div>

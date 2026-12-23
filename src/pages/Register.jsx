@@ -5,6 +5,7 @@ import { updateProfile } from 'firebase/auth';
 import auth from '../firebase/firebase.config';
 import { FcGoogle } from 'react-icons/fc';
 import { toast } from 'react-toastify';
+import axios from 'axios';
 import { User, Mail, Lock, Eye, EyeOff, ArrowLeft, ArrowRight, PawPrint, ShieldCheck, HeartHandshake } from 'lucide-react';
 import PhotoUploadInput from '../component/PhotoUploadInput';
 import logo from '../assets/logo.png';
@@ -13,61 +14,69 @@ const Register = () => {
     const { registrationWithEmailAndPassword, setUser, handleSignupWithGoogle } = useContext(AuthContext);
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-    const [photoUrl, setPhotoUrl] = useState('');
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const email = e.target.email.value;
         const password = e.target.password.value;
         const name = e.target.name.value;
-
-        const uppercase = /[A-Z]/;
-        const lowercase = /[a-z]/;
+        const file = e.target.photoUrl.files[0];
 
         if (password.length < 6) {
-            toast.error('Password must be at least 6 characters long.');
-            return;
+            return toast.error('Password must be at least 6 characters long.');
         }
-        if (!uppercase.test(password)) {
-            toast.error('Password must contain at least one uppercase letter.');
-            return;
+        if (!/[A-Z]/.test(password)) {
+            return toast.error('Password must contain at least one uppercase letter.');
         }
-        if (!lowercase.test(password)) {
-            toast.error('Password must contain at least one lowercase letter.');
-            return;
+        if (!/[a-z]/.test(password)) {
+            return toast.error('Password must contain at least one lowercase letter.');
         }
 
         setIsLoading(true);
-        registrationWithEmailAndPassword(email, password)
-            .then((userCredential) => {
-                const avatarKey = userCredential.user?.uid ? `pawmart_avatar_${userCredential.user.uid}` : null;
-                const profilePayload =
-                    photoUrl && photoUrl.length <= 1800
-                        ? { displayName: name, photoURL: photoUrl }
-                        : { displayName: name };
-                return updateProfile(auth.currentUser, profilePayload).then(() => {
-                    if (avatarKey && photoUrl && photoUrl.length > 1800) {
-                        localStorage.setItem(avatarKey, photoUrl);
-                    }
-                    setUser({ ...userCredential.user, displayName: name, photoURL: photoUrl || userCredential.user?.photoURL });
-                    toast.success('Registration successful!');
-                    navigate('/login');
-                });
-            })
-            .catch(error => {
-                toast.error(error.message);
-                console.error(error);
-            })
-            .finally(() => {
-                setIsLoading(false);
+        try {
+            let photoURL = '';
+            if (file) {
+                const imgData = new FormData();
+                imgData.append('image', file);
+                const res = await axios.post(
+                    `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMGBB_API_KEY}`,
+                    imgData
+                );
+                if (!res.data.success) throw new Error('Photo upload failed');
+                photoURL = res.data.data.display_url;
+            }
+
+            const userCredential = await registrationWithEmailAndPassword(email, password);
+            await updateProfile(auth.currentUser, {
+                displayName: name,
+                photoURL,
             });
+            setUser({
+                ...userCredential.user,
+                displayName: name,
+                photoURL: photoURL || userCredential.user?.photoURL,
+            });
+            toast.success('Registration successful!');
+            navigate('/login');
+        } catch (error) {
+            toast.error(error.message || 'Registration failed. Please try again.');
+            console.error(error);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     const SignUpWithGoogle = () => {
         handleSignupWithGoogle()
-            .then(result => {
+            .then(async (result) => {
                 const user = result.user;
+                const googlePhoto = user?.providerData?.find(
+                    (p) => p.providerId === 'google.com'
+                )?.photoURL;
+                if (!user?.photoURL && googlePhoto) {
+                    await updateProfile(user, { photoURL: googlePhoto });
+                }
                 setUser(user);
                 toast.success('Google signup successful!');
                 navigate('/');
@@ -197,12 +206,12 @@ const Register = () => {
                             </label>
                         </div>
 
-                        {/* Attach Photo Field */}
+                        {/* Profile Photo Field */}
                         <PhotoUploadInput
+                            id="photoUrl"
+                            name="photoUrl"
                             label="Attach Photo"
-                            value={photoUrl}
-                            onChange={setPhotoUrl}
-                            maxDimension={256}
+                            required
                         />
 
                         {/* Password Field */}

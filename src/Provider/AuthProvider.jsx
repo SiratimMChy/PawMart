@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { ToastContainer } from 'react-toastify';
 // eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext();
-const googleProvider = new GoogleAuthProvider
+const googleProvider = new GoogleAuthProvider();
 const AuthProvider = ({ children }) => {
 
     const [loading, setLoading] = useState(true);
@@ -23,27 +23,13 @@ const AuthProvider = ({ children }) => {
 
     useEffect(() => {
         const unSubscribed = onAuthStateChanged(auth, (currentUser) => {
-            if (currentUser) {
-                const savedAvatar = localStorage.getItem(`pawmart_avatar_${currentUser.uid}`);
-                if (savedAvatar) {
-                    setUser({
-                        uid: currentUser.uid,
-                        email: currentUser.email,
-                        displayName: currentUser.displayName,
-                        photoURL: savedAvatar,
-                    });
-                } else {
-                    setUser(currentUser);
-                }
-            } else {
-                setUser(null);
-            }
+            setUser(currentUser);
             setLoading(false);
         });
         return () => {
             unSubscribed();
         };
-    }, [])
+    }, []);
 
     const authData = {
         registrationWithEmailAndPassword,

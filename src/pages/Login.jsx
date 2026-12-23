@@ -1,4 +1,4 @@
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import React, { useContext, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router';
 import auth from '../firebase/firebase.config';
@@ -55,8 +55,14 @@ const Login = () => {
 
     const SignInWithGoogle = () => {
         handleSignupWithGoogle()
-            .then(result => {
+            .then(async (result) => {
                 const user = result.user;
+                const googlePhoto = user?.providerData?.find(
+                    (p) => p.providerId === 'google.com'
+                )?.photoURL;
+                if (!user?.photoURL && googlePhoto) {
+                    await updateProfile(user, { photoURL: googlePhoto });
+                }
                 setUser(user);
                 toast.success('Google login successful!');
                 navigate(path);

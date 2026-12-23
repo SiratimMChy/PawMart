@@ -11,19 +11,18 @@ const UpdateDetails = () => {
     const { id } = useParams();
     const [listingDetails, setListingDetails] = useState();
     const [category, setCategory] = useState(listingDetails?.category);
-    const [imageUrl, setImageUrl] = useState('');
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
     useEffect(() => {
         axios.get(`https://pawmart-beige.vercel.app/listings/${id}`)
             .then(res => {
                 setListingDetails(res.data);
                 setCategory(res.data.category);
-                setImageUrl(res.data.imageUrl || '');
             })
             .catch(err => console.log(err));
     }, [id]);
 
-    const handleUpdate = (e) => {
+    const handleUpdate = async (e) => {
         e.preventDefault();
         const form = e.target;
         const name = form.name.value;
@@ -33,32 +32,52 @@ const UpdateDetails = () => {
         const description = form.description.value;
         const date = form.date.value;
         const email = form.email.value;
+        const file = form.imageUrl.files[0];
 
-        const formData = {
-            name,
-            category,
-            price: priceValue,
-            location,
-            description,
-            imageUrl,
-            date,
-            email,
-            createAt: listingDetails?.createAt,
-        };
-        axios.put(`https://pawmart-beige.vercel.app/update/${id}`, formData)
-            .then(res => {
-                console.log(res.data);
-                navigate('/MyListing');
-                Swal.fire({
-                    title: "Successfully Updated",
-                    icon: "success"
-                });
-                form.reset();
-            })
-            .catch(err => {
-                console.log(err)
+        setLoading(true);
+        try {
+            let imageUrl = listingDetails?.imageUrl || '';
+            if (file) {
+                const imgData = new FormData();
+                imgData.append('image', file);
+                const imgRes = await axios.post(
+                    `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMGBB_API_KEY}`,
+                    imgData
+                );
+                if (!imgRes.data.success) throw new Error('Photo upload failed');
+                imageUrl = imgRes.data.data.display_url;
+            }
+
+            const formData = {
+                name,
+                category,
+                price: priceValue,
+                location,
+                description,
+                imageUrl,
+                date,
+                email,
+                createAt: listingDetails?.createAt,
+            };
+
+            await axios.put(`https://pawmart-beige.vercel.app/update/${id}`, formData);
+            navigate('/MyListing');
+            Swal.fire({
+                title: "Successfully Updated",
+                icon: "success"
             });
-    }
+            form.reset();
+        } catch (err) {
+            console.log(err);
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Failed to update listing!"
+            });
+        } finally {
+            setLoading(false);
+        }
+    };
       return (
         <div className="max-w-xl mx-auto bg-base-100 shadow-lg rounded-2xl p-8 mt-10 mb-10 border border-base-content/10">
             <h2 className="text-3xl font-bold mb-6 text-center">
@@ -135,10 +154,10 @@ const UpdateDetails = () => {
 
                 {/* Attach Image */}
                 <PhotoUploadInput
+                    id="updateListingImage"
+                    name="imageUrl"
                     label="Attach Photo"
-                    value={imageUrl}
-                    onChange={setImageUrl}
-                    required
+                    initialPreview={listingDetails?.imageUrl || ''}
                 />
 
                 {/* Date */}
@@ -168,9 +187,11 @@ const UpdateDetails = () => {
                 {/* Submit */}
                 <button
                     type="submit"
-                    className="btn bg-linear-to-r from-blue-600 to-cyan-600 w-full text-white"
+                    disabled={loading}
+                    className="btn bg-linear-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 w-full text-white border-none shadow-none rounded-xl font-semibold mt-2 disabled:opacity-70"
                 >
-                    Update Listing
+                    {loading ? <span className="loading loading-spinner loading-sm"></span> : null}
+                    <span>{loading ? 'Updating...' : 'Update Listing'}</span>
                 </button>
             </form>
         </div>

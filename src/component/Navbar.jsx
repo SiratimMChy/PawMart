@@ -7,6 +7,7 @@ import logo from '../assets/logo.png';
 import Swal from 'sweetalert2';
 import { MdDashboard } from 'react-icons/md';
 import { Sun, Moon } from 'lucide-react';
+import UserAvatar from './UserAvatar';
 
 const Navbar = () => {
     const { user } = useContext(AuthContext);
@@ -161,16 +162,7 @@ const Navbar = () => {
                         <div className="dropdown dropdown-end">
                             <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar hover:scale-110 transition-transform duration-200">
                                 <div className="w-10 rounded-full ring-2 ring-blue-500 ring-offset-base-100 ring-offset-2 hover:ring-4 transition-all duration-300">
-                                    {user?.photoURL ? (
-                                        <img
-                                            alt={user?.displayName || "User Avatar"}
-                                            src={user.photoURL}
-                                        />
-                                    ) : (
-                                        <div className="w-full h-full bg-linear-to-r from-blue-600 to-cyan-600 text-white flex items-center justify-center font-bold text-sm">
-                                            {(user?.displayName || user?.email || 'U').charAt(0).toUpperCase()}
-                                        </div>
-                                    )}
+                                    <UserAvatar key={user?.photoURL} user={user} textClass="text-sm" />
                                 </div>
                             </div>
                             <ul
